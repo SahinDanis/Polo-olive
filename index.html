@@ -1007,6 +1007,10 @@
               <label for="res-liters">Talep edilen miktar (Litre)</label>
               <input type="number" id="res-liters" name="liters" required min="1" max="200" step="1" placeholder="Örn: 5">
             </div>
+            <div>
+              <label for="res-phone">Telefon numarası <span style="font-weight:400; color:#68715e;">(Yalnızca talep doğrulama ve teslimat için)</span></label>
+              <input type="tel" id="res-phone" name="phone" required maxlength="25" placeholder="05xx xxx xx xx">
+            </div>
             <label class="checkbox-row">
               <input type="checkbox" id="res-consent" name="consent">
               <span>Adımın herkese açık rezervasyon listesinde gösterilmesine izin veriyorum.</span>
@@ -1250,12 +1254,18 @@
       }
 
       const name = document.getElementById('res-name').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
       const liters = Number(document.getElementById('res-liters').value);
       const consent = document.getElementById('res-consent').checked;
 
       if (!name || name.length < 2) {
         statusEl.className = 'status-msg error';
         statusEl.textContent = 'Lütfen geçerli bir isim yazın.';
+        return;
+      }
+      if (!phone || phone.length < 7) {
+        statusEl.className = 'status-msg error';
+        statusEl.textContent = 'Lütfen geçerli bir telefon numarası yazın.';
         return;
       }
       if (!Number.isFinite(liters) || liters < 1 || liters > 200) {
@@ -1279,7 +1289,7 @@
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ name, liters, consent })
+          body: JSON.stringify({ name, phone, liters, consent })
         });
         const result = await res.json();
         if (result.ok) {
