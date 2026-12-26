@@ -319,6 +319,37 @@
 
     footer p { color: #b8b3a8; font-size: 0.9rem; }
 
+    /* 2026 Harvest report */
+    .harvest-report {
+      background: #2c3a25;
+      color: #f8f5f0;
+      border-radius: 12px;
+      padding: 42px;
+      margin-top: 36px;
+    }
+    .harvest-report h2 { color: #f8f5f0; margin-bottom: 10px; }
+    .harvest-intro { text-align: center; color: #d4cfc5; margin: 0 auto 30px; }
+    .harvest-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .harvest-stat {
+      text-align: center;
+      padding: 22px 14px;
+      border: 1px solid rgba(248,245,240,.2);
+      border-radius: 9px;
+      background: rgba(255,255,255,.04);
+    }
+    .harvest-stat strong { display: block; color: #e2d6ad; font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 500; }
+    .harvest-stat span { display: block; color: #d4cfc5; font-size: .92rem; margin-top: 5px; }
+    .harvest-table-wrap { overflow-x: auto; }
+    .harvest-table { width: 100%; border-collapse: collapse; color: #f8f5f0; min-width: 420px; }
+    .harvest-table th, .harvest-table td { padding: 13px 12px; border-bottom: 1px solid rgba(248,245,240,.18); text-align: left; }
+    .harvest-table th { color: #e2d6ad; font-weight: 600; }
+    .harvest-note { color: #d4cfc5; font-size: .88rem; margin: 18px 0 0; }
+
     /* Responsive */
     @media (max-width: 700px) {
       nav { padding: 12px 16px; gap: 14px; align-items: center; }
@@ -334,6 +365,7 @@
       section { padding: 50px 20px; }
       .story-box, .product-box, .contact-section, .edu-card { padding: 28px 22px; }
       .product-photos { grid-template-columns: 1fr; }
+      .harvest-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .photo-grid img { height: 240px; }
     }
 
@@ -342,6 +374,55 @@
       nav ul { max-width: 210px; gap: 6px 11px; }
       nav a { font-size: 0.72rem; }
     }
+
+
+    /* Testimonials */
+    .testimonials {
+      background: #f3f0e7;
+      border-radius: 12px;
+      padding: 42px;
+      margin-top: 36px;
+    }
+    .testimonials h2 { text-align: center; margin-bottom: 10px; }
+    .testimonials-intro {
+      text-align: center;
+      color: #68715e;
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid #e7e2d6;
+      border-radius: 10px;
+      padding: 26px 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+    }
+    .testimonial-card blockquote {
+      margin: 0 0 22px;
+      color: #35442e;
+      font-family: Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.55;
+    }
+    .testimonial-card cite {
+      color: #68715e;
+      font-size: .9rem;
+      font-style: normal;
+      font-weight: 600;
+    }
+    @media (max-width: 760px) {
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .testimonials { padding: 30px 20px; }
+    }
+
   </style>
 </head>
 <body>
@@ -355,6 +436,8 @@
     <ul>
       <li><a href="#hikaye">Hikaye</a></li>
       <li><a href="#urun">Ürün</a></li>
+      <li><a href="#hasat-2026">2026 Hasadı</a></li>
+      <li><a href="#deneyenlerden">Deneyenlerden</a></li>
       <li><a href="#bilgi">Zeytinyağı Bilgisi</a></li>
       <li><a href="#iletisim">İletişim</a></li>
     </ul>
@@ -426,6 +509,55 @@
 
     <div class="photo-wide" style="margin-top: 30px;">
       <img src="images/yag-renk.jpg" alt="Taze sıkılmış Polo Olive zeytinyağı">
+    </div>
+  </section>
+
+
+  <!-- 2026 Hasat İstatistikleri -->
+  <section id="hasat-2026">
+    <div class="harvest-report">
+      <h2>2026 Hasat Raporu</h2>
+      <p class="harvest-intro">10–11 Ekim 2026 · Beyce, Manisa</p>
+      <div class="harvest-stats">
+        <div class="harvest-stat"><strong>2.813 kg</strong><span>Toplam toplanan zeytin</span></div>
+        <div class="harvest-stat"><strong>518 kg</strong><span>Toplam elde edilen yağ</span></div>
+        <div class="harvest-stat"><strong>%18,4</strong><span>Ağırlık bazında yağ verimi</span></div>
+        <div class="harvest-stat"><strong>2 gün</strong><span>Hasat ve sıkım süreci</span></div>
+      </div>
+      <div class="harvest-table-wrap">
+        <table class="harvest-table">
+          <thead><tr><th>Tarih</th><th>Toplanan zeytin</th><th>Elde edilen yağ</th><th>Asitlik</th></tr></thead>
+          <tbody>
+            <tr><td>10 Ekim 2026</td><td>1.975 kg</td><td>383 kg</td><td>%0,2–0,3</td></tr>
+            <tr><td>11 Ekim 2026</td><td>838 kg</td><td>135 kg</td><td>%0,3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="harvest-note">Her iki günün zeytinleri hasat edildiği gün sıkılmıştır. Toplam yağ verimi, elde edilen yağın ağırlığının toplanan zeytin ağırlığına oranıdır.</p>
+    </div>
+  </section>
+
+
+
+  <!-- Deneyenlerden -->
+  <section id="deneyenlerden">
+    <div class="testimonials">
+      <h2>Deneyenlerden</h2>
+      <p class="testimonials-intro">İlk hasadımızı paylaştığımız dostlarımızdan birkaç güzel söz.</p>
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <blockquote>“Bu zeytinyağı ise biz bugüne kadar ne yemişiz?”</blockquote>
+          <cite>— Örsan</cite>
+        </article>
+        <article class="testimonial-card">
+          <blockquote>“Harikulade bir zeytinyağı, çok teşekkür ederim. Boğazımı yaka yaka yedim. Toplam lezzeti çok iyiydi.”</blockquote>
+          <cite>— Mehmet</cite>
+        </article>
+        <article class="testimonial-card">
+          <blockquote>“Reis bu bambaşka bir şey ya! Şahi reisin zeytinyağı olmadan uçamıyorum.”</blockquote>
+          <cite>— Berat</cite>
+        </article>
+      </div>
     </div>
   </section>
 
