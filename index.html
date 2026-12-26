@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polo Olive | Manisa Beyce Zeytinyağı</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: #f8f5f0;
+      color: #2c2c2c;
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    nav {
+      background: #2c3a25;
+      padding: 16px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav .logo {
+      color: #f8f5f0;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #d4cfc5;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    nav a:hover { color: #c9a227; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(44, 62, 40, 0.72), rgba(44, 62, 40, 0.82)),
+                  url('images/hasat1.jpg') center/cover;
+      height: 85vh;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #f8f5f0;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      letter-spacing: 8px;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .hero .tagline {
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      opacity: 0.95;
+      margin-bottom: 28px;
+    }
+
+    .hero .location {
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      border-top: 1px solid rgba(248,245,240,0.4);
+      padding-top: 18px;
+    }
+
+    /* Sections */
+    section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 75px 30px;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      color: #3d4f2f;
+      margin-bottom: 28px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    h3 {
+      color: #3d4f2f;
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    p { margin-bottom: 16px; color: #444; font-size: 1.08rem; }
+
+    /* Story */
+    .story-box {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      padding: 45px 40px;
+    }
+
+    /* Photo grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 40px 0 20px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .photo-wide {
+      margin: 30px 0;
+    }
+
+    .photo-wide img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Product */
+    .product-box {
+      background: #3d4f2f;
+      color: #f8f5f0;
+      padding: 45px 40px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .product-box h3 { color: #f8f5f0; font-size: 1.5rem; margin-bottom: 12px; }
+    .product-box p { color: #e8e4dc; max-width: 540px; margin: 0 auto 12px; }
+
+    .product-specs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 28px;
+      margin: 22px 0 10px;
+      font-size: 0.95rem;
+      color: #d4cfc5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #c9a227;
+      color: #2c2c2c;
+      padding: 8px 22px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    /* Product photos */
+    .product-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .product-photos img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    /* Educational */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .edu-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px 26px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      border-left: 5px solid #3d4f2f;
+    }
+
+    .edu-card h3 { margin-bottom: 12px; }
+
+    /* Contact */
+    .contact-section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 45px 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      margin: 18px 0 32px;
+      transition: background 0.2s;
+    }
+
+    .whatsapp-btn:hover { background: #1da851; }
+
+    form {
+      display: grid;
+      gap: 16px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    label {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fafafa;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    button[type="submit"] {
+      background: #3d4f2f;
+      color: #f8f5f0;
+      border: none;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    button[type="submit"]:hover { background: #2c3a25; }
+
+    /* Footer */
+    footer {
+      background: #2c3a25;
+      color: #d4cfc5;
+      text-align: center;
+      padding: 45px 20px;
+      margin-top: 40px;
+    }
+
+    footer .brand {
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      color: #f8f5f0;
+      margin-bottom: 8px;
+    }
+
+    footer p { color: #b8b3a8; font-size: 0.9rem; }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 2.6rem; letter-spacing: 4px; }
+      .hero { height: 70vh; }
+      section { padding: 50px 20px; }
+      .story-box, .product-box, .contact-section, .edu-card { padding: 28px 22px; }
+      .product-photos { grid-template-columns: 1fr; }
+      .photo-grid img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="logo">POLO OLIVE</a>
+    <ul>
+      <li><a href="#hikaye">Hikaye</a></li>
+      <li><a href="#urun">Ürün</a></li>
+      <li><a href="#bilgi">Zeytinyağı Bilgisi</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>POLO OLIVE</h1>
+    <div class="tagline">Manisa Beyce’den sofranıza</div>
+    <div class="location">Erken Hasat • Soğuk Sıkım • Asit 0.2–0.3</div>
+  </div>
+
+  <!-- Hikaye -->
+  <section id="hikaye">
+    <div class="story-box">
+      <h2>Hikayemiz</h2>
+      <p>
+        Manisa’nın Beyce arazisinde yetişen zeytinleri kendi elimizle hasat edip 
+        soğuk sıkım yöntemiyle zeytinyağına dönüştürüyoruz.
+      </p>
+      <p>
+        Şu an ürettiğimiz yağları eşe dosta dağıtıyoruz. 
+        Her damlası emeğimizin ve toprağın bir yansıması.
+      </p>
+      <p>
+        İleride arazimizi büyüttüğümüzde, aynı özeni koruyarak 
+        daha fazla insana ulaştırmayı hedefliyoruz. 
+        <strong>Polo Olive</strong>, bu yolculuğun ilk adımı.
+      </p>
+    </div>
+
+    <!-- Hasat fotoğrafları -->
+    <div class="photo-grid">
+      <img src="images/hasat2.jpg" alt="Zeytin hasadı - ağlar ve zeytinler">
+      <img src="images/hasat3.jpg" alt="Zeytin ağacından hasat">
+      <img src="images/zeytin-olcu.jpg" alt="Erken hasat yeşil zeytinler">
+    </div>
+
+    <div class="photo-wide">
+      <img src="images/sikim.jpg" alt="Zeytinler sıkım tesisinde">
+    </div>
+  </section>
+
+  <!-- Ürün -->
+  <section id="urun">
+    <div class="product-box">
+      <h3>İlk Hasat – Polo Olive</h3>
+      <p>
+        10 Ekim 2026 hasadı. Erken hasat, 24,8 °C’de soğuk sıkım.
+        Organik zeytinyağı. Asit oranı 0.2 – 0.3.
+      </p>
+      <div class="product-specs">
+        <span>Erken Hasat</span>
+        <span>•</span>
+        <span>Soğuk Sıkım 24,8 °C</span>
+        <span>•</span>
+        <span>Asit 0.2–0.3</span>
+        <span>•</span>
+        <span>Beyce, Manisa</span>
+      </div>
+      <div class="badge">Sınırlı Üretim</div>
+    </div>
+
+    <div class="product-photos">
+      <img src="images/urunler.jpg" alt="Polo Olive teneke kutular">
+      <img src="images/etiket.jpg" alt="Polo Olive etiket detayı">
+    </div>
+
+    <div class="photo-wide" style="margin-top: 30px;">
+      <img src="images/yag-renk.jpg" alt="Taze sıkılmış Polo Olive zeytinyağı">
+    </div>
+  </section>
+
+  <!-- Eğitici Bölüm -->
+  <section id="bilgi">
+    <h2>Zeytinyağı Hakkında</h2>
+
+    <div class="edu-grid">
+
+      <div class="edu-card">
+        <h3>Erken Hasat Nedir?</h3>
+        <p>
+          Erken hasat, zeytinlerin henüz tam olgunlaşmadan (yeşil veya dönüm döneminde) 
+          toplanmasıdır. Bu dönemde zeytinler daha yüksek polifenol ve antioksidan içerir. 
+          Yağ daha yoğun aromalı, biraz daha acı ve yakıcı olur. Kalite açısından 
+          en değerli hasat yöntemlerinden biridir. Polo Olive 10 Ekim 2026’da erken hasat edilmiştir.
+        </p>
+      </div>
+
+      <div class="edu-card">
+        <h3>Soğuk Sıkım Nedir?</h3>
+        <p>
+          Soğuk sıkım, zeytinlerin 27 °C’nin altında işlenmesidir. Yüksek sıcaklık 
+          yağın doğal tadını, kokusunu ve besin değerlerini bozar. Polo Olive, 
+          <strong>24,8 °C</strong>’de soğuk sıkımla elde edilmiştir. Bu sayede yağ 
+          en saf ve en doğal haliyle korunur.
+        </p>
+      </div>
+
+      <div class="edu-card">
+        <h3>Zeytinyağı Çeşitleri</h3>
+        <p>
+          <strong>Natürel Sızma (Extra Virgin):</strong> En yüksek kalite. Asit oranı en fazla %0,8. 
+          Soğuk sıkımla elde edilir, hiçbir kimyasal işlem görmez. Polo Olive bu sınıftadır.<br><br>
+          <strong>Natürel Birinci:</strong> Asit oranı %0,8 – %2 arası.<br><br>
+          <strong>Rafine / Riviera:</strong> Kimyasal işlemlerden geçmiş yağlar. Tad ve aroma daha zayıftır.
+        </p>
+      </div>
+
+      <div class="edu-card">
+        <h3>Asit Oranı Neden Önemli?</h3>
+        <p>
+          Serbest yağ asitliği (asit oranı), zeytinyağının kalitesini gösteren en önemli ölçütlerden biridir. 
+          Ne kadar düşükse yağ o kadar taze ve kalitelidir.<br><br>
+          • %0,8 ve altı → Natürel Sızma (Extra Virgin)<br>
+          • %0,8 – %2 → Natürel Birinci<br>
+          • %2 üzeri → Daha düşük kalite sınıfları<br><br>
+          <strong>Polo Olive asit oranı: 0.2 – 0.3</strong> — Bu, çok yüksek kaliteye işaret eder.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- İletişim & Form -->
+  <section id="iletisim">
+    <div class="contact-section">
+      <h2>İletişim & Sipariş</h2>
+      <p style="text-align:center; margin-bottom:8px;">
+        Bilgi almak veya sipariş vermek için bize ulaşabilirsiniz.
+      </p>
+
+      <div style="text-align:center;">
+        <a href="https://wa.me/905300164111" target="_blank" class="whatsapp-btn">
+          WhatsApp ile Yaz → 0530 016 4111
+        </a>
+      </div>
+
+      <form onsubmit="alert('Mesajınız alındı! En kısa sürede dönüş yapacağız. (Not: Gerçek gönderim için WhatsApp kullanabilirsiniz.)'); return false;">
+        
+        <div>
+          <label for="ad">Adınız Soyadınız</label>
+          <input type="text" id="ad" name="Ad" required placeholder="Adınızı yazın">
+        </div>
+
+        <div>
+          <label for="telefon">Telefon</label>
+          <input type="tel" id="telefon" name="Telefon" required placeholder="05xx xxx xx xx">
+        </div>
+
+        <div>
+          <label for="konu">Konu</label>
+          <select id="konu" name="Konu">
+            <option value="bilgi">Bilgi almak istiyorum</option>
+            <option value="siparis">Sipariş vermek istiyorum</option>
+            <option value="diger">Diğer</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="mesaj">Mesajınız</label>
+          <textarea id="mesaj" name="Mesaj" required placeholder="Mesajınızı yazın..."></textarea>
+        </div>
+
+        <button type="submit">Gönder</button>
+      </form>
+
+      <p style="text-align:center; margin-top:22px; font-size:0.88rem; color:#777;">
+        En hızlı dönüş için WhatsApp’ı tercih edebilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="brand">POLO OLIVE</div>
+    <p>Beyce / Manisa</p>
+    <p style="margin-top:12px; font-size:0.85rem;">
+      © 2026 Polo Olive — Tüm hakları saklıdır
+    </p>
+  </footer>
+
+</body>
+</html>
