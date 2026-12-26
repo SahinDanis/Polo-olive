@@ -28,6 +28,7 @@
       top: 0;
       z-index: 100;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     nav .logo {
@@ -57,12 +58,20 @@
       margin-top: -1px;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 10px 22px;
+      gap: 10px 20px;
     }
 
     nav a {
@@ -74,6 +83,41 @@
     }
 
     nav a:hover { color: #c9a227; }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(248,245,240,0.22);
+      border-radius: 6px;
+      padding: 3px 6px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #d4cfc5;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      padding: 4px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+    }
+
+    .lang-btn.active {
+      background: #c9a227;
+      color: #2c2c2c;
+    }
 
     /* Hero */
     .hero {
@@ -689,6 +733,7 @@
       nav { padding: 12px 16px; align-items: center; }
       nav .logo img { width: 86px; }
       nav .logo span { font-size: 0.46rem; letter-spacing: 4px; padding-left: 4px; }
+      .nav-right { gap: 10px; }
       nav ul { gap: 6px 12px; }
       nav a { font-size: 0.78rem; }
       .hero { height: 70vh; min-height: 430px; }
@@ -711,38 +756,45 @@
       <img src="images/polo-wordmark-green.png" alt="Polo">
       <span>OLIVE</span>
     </a>
-    <ul>
-      <li><a href="#ana-sayfa">Ana Sayfa</a></li>
-      <li><a href="#bahcemiz">Bahçemiz</a></li>
-      <li><a href="#zeytinyagimiz">Zeytinyağımız</a></li>
-      <li><a href="#rezervasyon">Hasat ve Rezervasyon</a></li>
-      <li><a href="#rehber">Zeytinyağı Rehberi</a></li>
-      <li><a href="#iletisim">İletişim</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#ana-sayfa" data-i18n="nav_home">Ana Sayfa</a></li>
+        <li><a href="#bahcemiz" data-i18n="nav_orchard">Bahçemiz</a></li>
+        <li><a href="#zeytinyagimiz" data-i18n="nav_oil">Zeytinyağımız</a></li>
+        <li><a href="#rezervasyon" data-i18n="nav_reservation">Hasat ve Rezervasyon</a></li>
+        <li><a href="#rehber" data-i18n="nav_guide">Zeytinyağı Rehberi</a></li>
+        <li><a href="#iletisim" data-i18n="nav_contact">İletişim</a></li>
+      </ul>
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="it">IT</button>
+      </div>
+    </div>
   </nav>
 
   <!-- Hero -->
   <header class="hero" id="ana-sayfa">
     <img class="hero-logo" src="images/polo-wordmark-green.png" alt="Polo">
     <div class="hero-olive">OLIVE</div>
-    <div class="tagline">Manisa Beyce’den sofranıza</div>
-    <p class="sub-tagline">Yalnızca bir zeytinyağı değil, belirli bir bahçenin ve emeğin yıl boyu süren hikâyesi.</p>
-    <div class="location">Erken Hasat • Soğuk Sıkım • Asit %0,2–0,3</div>
+    <div class="tagline" data-i18n="hero_tagline">Manisa Beyce’den sofranıza</div>
+    <p class="sub-tagline" data-i18n="hero_sub">Yalnızca bir zeytinyağı değil, belirli bir bahçenin ve emeğin yıl boyu süren hikâyesi.</p>
+    <div class="location" data-i18n="hero_meta">Erken Hasat • Soğuk Sıkım • Asit %0,2–0,3</div>
   </header>
 
   <!-- Ana Sayfa: Hikaye, Kısa Güncelleme, Ürün Özeti ve Deneyenlerden -->
   <section id="hikaye">
     <div class="story-box">
-      <h2>Polo Olive Hikâyesi</h2>
-      <p>
+      <h2 data-i18n="story_title">Polo Olive Hikâyesi</h2>
+      <p data-i18n="story_p1">
         Manisa’nın Beyce arazisinde yetişen yaklaşık 220 ağacımızın zeytinlerini kendi elimizle hasat edip
         soğuk sıkım yöntemiyle zeytinyağına dönüştürüyoruz.
       </p>
-      <p>
+      <p data-i18n="story_p2">
         Şu an ürettiğimiz yağları eşe dosta ve bu bahçenin hikâyesini paylaşan dostlarımıza ulaştırıyoruz.
         Bu sayfa, yalnızca şişeyi değil; zeytinin daldaki gelişimini, hasat günlerini ve sıkım sürecini de şeffaf biçimde takip edebilmeniz için var.
       </p>
-      <p style="margin-bottom:0;">
+      <p style="margin-bottom:0;" data-i18n-html="story_p3">
         İleride arazimizi büyüttüğümüzde, aynı özeni koruyarak daha fazla insana ulaştırmayı hedefliyoruz.
         <strong>Polo Olive</strong>, bu yolculuğun ilk adımı.
       </p>
@@ -751,30 +803,30 @@
     <!-- Bahçeden kısa güncelleme + Rezervasyon yönlendirmesi -->
     <div class="home-update-box">
       <div>
-        <h3>Bahçeden Son Güncelleme: 2026 Hasadı Tamamlandı</h3>
-        <p>
+        <h3 data-i18n="update_box_title">Bahçeden Son Güncelleme: 2026 Hasadı Tamamlandı</h3>
+        <p data-i18n="update_box_text">
           10–11 Ekim 2026 tarihlerinde yapılan hasatta 2.813 kg Trilye zeytinden 518 kg zeytinyağı elde edildi.
           Ayrıca yaklaşık 100 kg Edremit sofralık zeytin ayrıldı. Yeni sezon ön rezervasyon taleplerinizi panodan iletebilirsiniz.
         </p>
       </div>
-      <a href="#rezervasyon" class="cta-btn gold">Hasat &amp; Rezervasyon Panosu →</a>
+      <a href="#rezervasyon" class="cta-btn gold" data-i18n="update_box_cta">Hasat &amp; Rezervasyon Panosu →</a>
     </div>
 
     <!-- Deneyenlerden (Ana sayfada müşteri yorumları) -->
     <div class="testimonials" id="deneyenlerden">
-      <h3>Deneyenlerden</h3>
-      <p class="testimonials-intro">İlk hasadımızı paylaştığımız dostlarımızdan birkaç güzel söz.</p>
+      <h3 data-i18n="test_title">Deneyenlerden</h3>
+      <p class="testimonials-intro" data-i18n="test_intro">İlk hasadımızı paylaştığımız dostlarımızdan birkaç güzel söz.</p>
       <div class="testimonial-grid">
         <article class="testimonial-card">
-          <blockquote>“Bu zeytinyağı ise biz bugüne kadar ne yemişiz?”</blockquote>
+          <blockquote data-i18n="test_q1">“Bu zeytinyağı ise biz bugüne kadar ne yemişiz?”</blockquote>
           <cite>— Örsan</cite>
         </article>
         <article class="testimonial-card">
-          <blockquote>“Harikulade bir zeytinyağı, çok teşekkür ederim. Boğazımı yaka yaka yedim. Toplam lezzeti çok iyiydi.”</blockquote>
+          <blockquote data-i18n="test_q2">“Harikulade bir zeytinyağı, çok teşekkür ederim. Boğazımı yaka yaka yedim. Toplam lezzeti çok iyiydi.”</blockquote>
           <cite>— Mehmet</cite>
         </article>
         <article class="testimonial-card">
-          <blockquote>“Reis bu bambaşka bir şey ya! Şahi reisin zeytinyağı olmadan uçamıyorum.”</blockquote>
+          <blockquote data-i18n="test_q3">“Reis bu bambaşka bir şey ya! Şahi reisin zeytinyağı olmadan uçamıyorum.”</blockquote>
           <cite>— Berat</cite>
         </article>
       </div>
@@ -783,43 +835,43 @@
 
   <!-- Bahçemiz -->
   <section id="bahcemiz">
-    <h2>Bahçemiz</h2>
-    <p class="section-intro">
+    <h2 data-i18n="orchard_title">Bahçemiz</h2>
+    <p class="section-intro" data-i18n="orchard_intro">
       Manisa Beyce’deki bahçemizde yaklaşık 220 zeytin ağacımız bulunuyor.
       Ana ürünümüzü Trilye zeytinlerinden elde ettiğimiz zeytinyağı oluşturuyor; Edremit zeytinlerimiz ise sofralık olarak değerlendirilip dostlarla paylaşılıyor.
     </p>
 
     <div class="content-card">
-      <h3>Ağaç Varlığı ve Çeşitler</h3>
+      <h3 data-i18n="orchard_table_title">Ağaç Varlığı ve Çeşitler</h3>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Çeşit</th>
-              <th>Ağaç Sayısı</th>
-              <th>Kullanım</th>
+              <th data-i18n="ot_col_variety">Çeşit</th>
+              <th data-i18n="ot_col_count">Ağaç Sayısı</th>
+              <th data-i18n="ot_col_use">Kullanım</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Trilye</td>
               <td>210</td>
-              <td>Yağlık zeytin</td>
+              <td data-i18n="ot_trilye_use">Yağlık zeytin</td>
             </tr>
             <tr>
               <td>Edremit</td>
-              <td>Yaklaşık 10</td>
-              <td>Sofralık zeytin</td>
+              <td data-i18n="ot_edremit_count">Yaklaşık 10</td>
+              <td data-i18n="ot_edremit_use">Sofralık zeytin</td>
             </tr>
             <tr>
-              <td><strong>Toplam</strong></td>
-              <td><strong>Yaklaşık 220</strong></td>
+              <td><strong data-i18n="ot_total">Toplam</strong></td>
+              <td><strong data-i18n="ot_total_count">Yaklaşık 220</strong></td>
               <td>Manisa, Beyce</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:0.95rem; color:#5c6356; margin-bottom:0;">
+      <p style="font-size:0.95rem; color:#5c6356; margin-bottom:0;" data-i18n="orchard_note">
         Bahçedeki her çalışmayı mevsim mevsim kayıt altına alıyor; hasat dışındaki aylarda da toprağın ve ağaçların durumunu burada paylaşıyoruz.
       </p>
     </div>
@@ -835,50 +887,50 @@
       <img src="images/sikim.jpg" alt="Zeytinler sıkım tesisinde">
     </div>
 
-    <h3 style="margin-top:34px; text-align:center;">Yıl Boyunca Bahçeden Güncellemeler</h3>
+    <h3 style="margin-top:34px; text-align:center;" data-i18n="updates_title">Yıl Boyunca Bahçeden Güncellemeler</h3>
     <div class="updates-grid">
       <div class="update-card">
-        <span class="season-tag">Kış · Güncelleme Alanı</span>
-        <h4>Budama</h4>
-        <p>Ağaçların hava alması ve güneş görmesi için yapılan kış budaması çalışmaları hasat sonrası planlanır.</p>
+        <span class="season-tag" data-i18n="upd_1_tag">Kış · Güncelleme Alanı</span>
+        <h4 data-i18n="upd_1_title">Budama</h4>
+        <p data-i18n="upd_1_text">Ağaçların hava alması ve güneş görmesi için yapılan kış budaması çalışmaları hasat sonrası planlanır.</p>
       </div>
       <div class="update-card">
-        <span class="season-tag">İlkbahar · Güncelleme Alanı</span>
-        <h4>Sulama ve Bakım</h4>
-        <p>Toprak bakımı, yabancı ot kontrolü ve ihtiyaç halinde sulama adımları bu bölümde paylaşılır.</p>
+        <span class="season-tag" data-i18n="upd_2_tag">İlkbahar · Güncelleme Alanı</span>
+        <h4 data-i18n="upd_2_title">Sulama ve Bakım</h4>
+        <p data-i18n="upd_2_text">Toprak bakımı, yabancı ot kontrolü ve ihtiyaç halinde sulama adımları bu bölümde paylaşılır.</p>
       </div>
       <div class="update-card">
-        <span class="season-tag">Bahar · Güncelleme Alanı</span>
-        <h4>Çiçeklenme ve Zeytinlerin Gelişimi</h4>
-        <p>Çiçek tutumu ve yaz boyunca danelerin büyüme süreci fotoğraflarla kayıt altına alınır.</p>
+        <span class="season-tag" data-i18n="upd_3_tag">Bahar · Güncelleme Alanı</span>
+        <h4 data-i18n="upd_3_title">Çiçeklenme ve Zeytinlerin Gelişimi</h4>
+        <p data-i18n="upd_3_text">Çiçek tutumu ve yaz boyunca danelerin büyüme süreci fotoğraflarla kayıt altına alınır.</p>
       </div>
       <div class="update-card">
-        <span class="season-tag">Ekim 2026 · Tamamlandı</span>
-        <h4>Hasat, Sıkım ve Üretim</h4>
-        <p>10–11 Ekim 2026 tarihlerinde 2.813 kg Trilye zeytin toplanarak 518 kg zeytinyağı elde edildi.</p>
+        <span class="season-tag" data-i18n="upd_4_tag">Ekim 2026 · Tamamlandı</span>
+        <h4 data-i18n="upd_4_title">Hasat, Sıkım ve Üretim</h4>
+        <p data-i18n="upd_4_text">10–11 Ekim 2026 tarihlerinde 2.813 kg Trilye zeytin toplanarak 518 kg zeytinyağı elde edildi.</p>
       </div>
     </div>
   </section>
 
   <!-- Zeytinyağımız -->
   <section id="zeytinyagimiz">
-    <h2>Zeytinyağımız</h2>
-    <p class="section-intro">
+    <h2 data-i18n="oil_title">Zeytinyağımız</h2>
+    <p class="section-intro" data-i18n="oil_intro">
       Erken hasat edilen Trilye zeytinlerimizden, 24,8 °C’de soğuk ekstraksiyon yöntemiyle üretilen sınırlı hasat zeytinyağımız.
     </p>
 
     <div class="product-box">
-      <h3>POLO OLIVE — 2026 HASADI</h3>
-      <p>
+      <h3 data-i18n="prod_title">POLO OLIVE — 2026 HASADI</h3>
+      <p data-i18n="prod_desc">
         Manisa Beyce’de erken hasat edilen Trilye zeytinlerinden, 24,8 °C’de soğuk ekstraksiyon yöntemiyle elde edildi.
       </p>
       <div class="product-specs">
-        <span>Erken Hasat</span><span>•</span>
-        <span>Soğuk Sıkım · 24,8 °C</span><span>•</span>
-        <span>Asitlik: %0,2–0,3</span><span>•</span>
+        <span data-i18n="spec_1">Erken Hasat</span><span>•</span>
+        <span data-i18n="spec_2">Soğuk Sıkım · 24,8 °C</span><span>•</span>
+        <span data-i18n="spec_3">Asitlik: %0,2–0,3</span><span>•</span>
         <span>Beyce, Manisa</span>
       </div>
-      <div class="badge">SINIRLI HASAT</div>
+      <div class="badge" data-i18n="prod_badge">SINIRLI HASAT</div>
     </div>
 
     <div class="product-photos">
@@ -892,39 +944,39 @@
 
     <!-- 2026 Hasat Raporu -->
     <div class="harvest-report">
-      <h3>2026 Hasat Raporu</h3>
-      <p class="harvest-intro">10–11 Ekim 2026 · Beyce, Manisa</p>
+      <h3 data-i18n="hr_title">2026 Hasat Raporu</h3>
+      <p class="harvest-intro" data-i18n="hr_intro">10–11 Ekim 2026 · Beyce, Manisa</p>
       <div class="harvest-stats">
-        <div class="harvest-stat"><strong>2.813 kg</strong><span>Toplanan yağlık zeytin</span></div>
-        <div class="harvest-stat"><strong>518 kg</strong><span>Elde edilen zeytinyağı</span></div>
-        <div class="harvest-stat"><strong>%18,4</strong><span>Ağırlık bazında yağ verimi</span></div>
-        <div class="harvest-stat"><strong>≤ %0,3</strong><span>Her iki partide asitlik</span></div>
+        <div class="harvest-stat"><strong>2.813 kg</strong><span data-i18n="hr_stat_1">Toplanan yağlık zeytin</span></div>
+        <div class="harvest-stat"><strong>518 kg</strong><span data-i18n="hr_stat_2">Elde edilen zeytinyağı</span></div>
+        <div class="harvest-stat"><strong>%18,4</strong><span data-i18n="hr_stat_3">Ağırlık bazında yağ verimi</span></div>
+        <div class="harvest-stat"><strong>≤ %0,3</strong><span data-i18n="hr_stat_4">Her iki partide asitlik</span></div>
       </div>
       <div class="harvest-table-wrap">
         <table class="harvest-table">
           <thead>
             <tr>
-              <th>Bilgi</th>
-              <th>İlk gün (10 Ekim)</th>
-              <th>İkinci gün (11 Ekim)</th>
-              <th>Toplam</th>
+              <th data-i18n="hr_col_info">Bilgi</th>
+              <th data-i18n="hr_col_d1">İlk gün (10 Ekim)</th>
+              <th data-i18n="hr_col_d2">İkinci gün (11 Ekim)</th>
+              <th data-i18n="hr_col_tot">Toplam</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Toplanan zeytin</td>
+              <td data-i18n="hr_row_olives">Toplanan zeytin</td>
               <td>1.975 kg</td>
               <td>838 kg</td>
               <td>2.813 kg</td>
             </tr>
             <tr>
-              <td>Elde edilen yağ</td>
+              <td data-i18n="hr_row_oil">Elde edilen yağ</td>
               <td>383 kg</td>
               <td>135 kg</td>
               <td>518 kg</td>
             </tr>
             <tr>
-              <td>Asitlik</td>
+              <td data-i18n="hr_row_acid">Asitlik</td>
               <td>%0,2–0,3</td>
               <td>%0,3</td>
               <td>—</td>
@@ -935,16 +987,16 @@
 
       <div class="harvest-sub-grid">
         <div class="harvest-sub-card">
-          <strong>Sofralık Zeytin: Yaklaşık 100 kg</strong>
-          <p>Aynı bahçeden Edremit çeşidi sofralık zeytin elde edildi. Yağlık zeytin miktarından ayrı tutulmaktadır.</p>
+          <strong data-i18n="hr_sub1_title">Sofralık Zeytin: Yaklaşık 100 kg</strong>
+          <p data-i18n="hr_sub1_text">Aynı bahçeden Edremit çeşidi sofralık zeytin elde edildi. Yağlık zeytin miktarından ayrı tutulmaktadır.</p>
         </div>
         <div class="harvest-sub-card">
-          <strong>Geçen Yılın Üretimi: Yaklaşık 560 L</strong>
-          <p>Önceki hasat sezonunda elde edilen zeytinyağı miktarı litre bazında yaklaşık 560 L olarak kaydedildi.</p>
+          <strong data-i18n="hr_sub2_title">Geçen Yılın Üretimi: Yaklaşık 560 L</strong>
+          <p data-i18n="hr_sub2_text">Önceki hasat sezonunda elde edilen zeytinyağı miktarı litre bazında yaklaşık 560 L olarak kaydedildi.</p>
         </div>
       </div>
 
-      <p class="harvest-note">
+      <p class="harvest-note" data-i18n-html="hr_note">
         <strong>Sıkım ve Ölçü Birimi Notu:</strong> İlk gün hasadı aynı gün, hasat tamamlandıktan yaklaşık iki saat sonra sıkıldı.
         İkinci gün hasadı fabrikadaki teknik bir aksaklık nedeniyle ertesi gün sıkıma alındı. Her iki partide de asitlik %0,3 veya altında gerçekleşti.
         2026 hasadında elde edilen yağ miktarı yoğunluk bilgisi olmadan litreye çevrilmeden <strong>518 kg</strong> olarak kaydedilmiştir.
@@ -954,13 +1006,13 @@
 
   <!-- Hasat ve Rezervasyon -->
   <section id="rezervasyon">
-    <h2>Hasat ve Rezervasyon</h2>
-    <p class="section-intro">
+    <h2 data-i18n="res_title">Hasat ve Rezervasyon</h2>
+    <p class="section-intro" data-i18n="res_intro">
       Gelecek hasat için ön rezervasyon talebinizi bırakabilir ve toplam talep durumunu buradan şeffafça takip edebilirsiniz.
     </p>
 
     <div class="reservation-panel">
-      <div class="disclaimer-box">
+      <div class="disclaimer-box" data-i18n-html="res_disclaimer">
         <strong>Önemli bilgi:</strong> Burada yer alan kayıtlar, hasat gerçekleşip üretim miktarı netleşene kadar kesin sipariş değil, <strong>ön rezervasyon talebi</strong> niteliğindedir. Üyelik, şifre veya hesap oluşturmanız gerekmez.
       </div>
 
@@ -968,25 +1020,25 @@
       <div class="res-stats">
         <div class="res-stat">
           <strong id="expected-liters" class="pending-text">Üretim tahmini henüz açıklanmadı</strong>
-          <span>Beklenen üretim (L)</span>
+          <span data-i18n="res_stat_expected">Beklenen üretim (L)</span>
         </div>
         <div class="res-stat">
           <strong id="total-requested">0 L</strong>
-          <span>Toplam rezervasyon talebi</span>
+          <span data-i18n="res_stat_total">Toplam rezervasyon talebi</span>
         </div>
         <div class="res-stat">
           <strong id="remaining-liters" class="pending-text">—</strong>
-          <span>Kalan tahmini miktar (L)</span>
+          <span data-i18n="res_stat_remaining">Kalan tahmini miktar (L)</span>
         </div>
         <div class="res-stat">
           <strong id="fill-ratio" class="pending-text">—</strong>
-          <span>Talep / Üretim oranı</span>
+          <span data-i18n="res_stat_ratio">Talep / Üretim oranı</span>
         </div>
       </div>
 
       <div class="progress-wrap" id="progress-wrap" style="display:none;">
         <div class="progress-label">
-          <span>Rezervasyon doluluk oranı</span>
+          <span data-i18n="res_progress_label">Rezervasyon doluluk oranı</span>
           <span id="progress-text">%0</span>
         </div>
         <div class="progress-bar">
@@ -997,38 +1049,38 @@
       <div class="res-layout">
         <!-- Rezervasyon Formu -->
         <div class="res-box">
-          <h3>Ön Rezervasyon Formu</h3>
+          <h3 data-i18n="res_form_title">Ön Rezervasyon Formu</h3>
           <form id="reservation-form" style="max-width:100%; margin:0;">
             <div>
-              <label for="res-name">İsim</label>
-              <input type="text" id="res-name" name="name" required maxlength="80" placeholder="Adınız veya hitap edilmesini istediğiniz isim">
+              <label for="res-name" data-i18n="res_lbl_name">İsim</label>
+              <input type="text" id="res-name" name="name" required maxlength="80" placeholder="Adınız veya hitap edilmesini istediğiniz isim" data-i18n-placeholder="res_ph_name">
             </div>
             <div>
-              <label for="res-liters">Talep edilen miktar (Litre)</label>
-              <input type="number" id="res-liters" name="liters" required min="1" max="200" step="1" placeholder="Örn: 5">
+              <label for="res-liters" data-i18n="res_lbl_liters">Talep edilen miktar (Litre)</label>
+              <input type="number" id="res-liters" name="liters" required min="1" max="200" step="1" placeholder="Örn: 5" data-i18n-placeholder="res_ph_liters">
             </div>
             <div>
-              <label for="res-phone">Telefon numarası <span style="font-weight:400; color:#68715e;">(Yalnızca talep doğrulama ve teslimat için)</span></label>
+              <label for="res-phone" data-i18n-html="res_lbl_phone">Telefon numarası <span style="font-weight:400; color:#68715e;">(Yalnızca talep doğrulama ve teslimat için)</span></label>
               <input type="tel" id="res-phone" name="phone" required maxlength="25" placeholder="05xx xxx xx xx">
             </div>
             <label class="checkbox-row">
               <input type="checkbox" id="res-consent" name="consent">
-              <span>Adımın herkese açık rezervasyon listesinde gösterilmesine izin veriyorum.</span>
+              <span data-i18n="res_lbl_consent">Adımın herkese açık rezervasyon listesinde gösterilmesine izin veriyorum.</span>
             </label>
             <!-- Basit spam koruması (honeypot) -->
             <div class="hp-field" aria-hidden="true">
               <label for="res-website">Bu alanı boş bırakın</label>
               <input type="text" id="res-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <button type="submit" id="res-submit-btn">Ön Rezervasyon Talebi Gönder</button>
+            <button type="submit" id="res-submit-btn" data-i18n="res_btn_submit">Ön Rezervasyon Talebi Gönder</button>
             <div id="res-status" class="status-msg" role="status"></div>
           </form>
         </div>
 
         <!-- Herkese Açık İsim Listesi -->
         <div class="res-box">
-          <h3>Rezervasyon Listesi</h3>
-          <p style="font-size:0.9rem; color:#5c6356; margin-bottom:10px;">
+          <h3 data-i18n="res_list_title">Rezervasyon Listesi</h3>
+          <p style="font-size:0.9rem; color:#5c6356; margin-bottom:10px;" data-i18n="res_list_note">
             Yalnızca adının yayınlanmasına açık onay veren dostlarımızın talepleri burada listelenir.
           </p>
           <ul class="res-list" id="res-public-list">
@@ -1041,15 +1093,15 @@
 
   <!-- Zeytinyağı Rehberi -->
   <section id="rehber">
-    <h2>Zeytinyağı Rehberi</h2>
-    <p class="section-intro">
+    <h2 data-i18n="guide_title">Zeytinyağı Rehberi</h2>
+    <p class="section-intro" data-i18n="guide_intro">
       Zeytinyağının üretim yöntemleri, saklama koşulları ve tadım üzerine kısa bilgiler.
     </p>
 
     <div class="edu-grid">
       <div class="edu-card">
-        <h3>Erken Hasat Nedir?</h3>
-        <p>
+        <h3 data-i18n="g1_title">Erken Hasat Nedir?</h3>
+        <p data-i18n="g1_text">
           Erken hasat, zeytinlerin henüz tam olgunlaşmadan (yeşil veya dönüm döneminde) toplanmasıdır.
           Bu dönemde zeytinler daha yüksek polifenol ve antioksidan içerir. Yağ daha yoğun aromalı, biraz daha acı ve yakıcı olur.
           Polo Olive 2026 hasadı 10–11 Ekim tarihlerinde erken hasat olarak gerçekleştirildi.
@@ -1057,16 +1109,16 @@
       </div>
 
       <div class="edu-card">
-        <h3>Soğuk Sıkım Nedir?</h3>
-        <p>
+        <h3 data-i18n="g2_title">Soğuk Sıkım Nedir?</h3>
+        <p data-i18n-html="g2_text">
           Soğuk sıkım, zeytinlerin 27 °C’nin altında işlenmesidir. Yüksek sıcaklık yağın doğal tadını, kokusunu ve besin değerlerini olumsuz etkiler.
           Polo Olive, <strong>24,8 °C</strong>’de soğuk sıkımla elde edilmiştir.
         </p>
       </div>
 
       <div class="edu-card">
-        <h3>Asit Oranı Neden Önemli?</h3>
-        <p>
+        <h3 data-i18n="g3_title">Asit Oranı Neden Önemli?</h3>
+        <p data-i18n-html="g3_text">
           Serbest yağ asitliği, zeytinyağının kimyasal kalite değerlendirmesindeki ölçütlerden biridir. Düşük bir değer olumlu bir göstergedir; ancak tek başına yağın sınıfını belirlemez.
           Aroma, duyusal özellikler ve diğer kimyasal parametreler birlikte değerlendirilir.
           <strong>Polo Olive 2026 hasadı:</strong> İlk gün %0,2–0,3, ikinci gün %0,3.
@@ -1074,24 +1126,24 @@
       </div>
 
       <div class="edu-card">
-        <h3>Saklama Koşulları</h3>
-        <p>
+        <h3 data-i18n="g4_title">Saklama Koşulları</h3>
+        <p data-i18n="g4_text">
           Zeytinyağının üç temel düşmanı ışık, ısı ve havadır. Yağınızı koyu renkli cam şişe veya gıda uyumlu teneke içinde, ağzı sıkıca kapalı olarak
           serin ve karanlık bir dolapta (yaklaşık 15–20 °C aralığında), ocak ve fırından uzak bir yerde saklamanız önerilir.
         </p>
       </div>
 
       <div class="edu-card">
-        <h3>Kullanım Önerileri</h3>
-        <p>
+        <h3 data-i18n="g5_title">Kullanım Önerileri</h3>
+        <p data-i18n="g5_text">
           Erken hasat zeytinyağının taze aromalarını en iyi şekilde hissetmek için kahvaltılarda, salatalarda ve piştikten sonra yemeklerin üzerine çiğ olarak gezdirerek kullanabilirsiniz.
           Kısa süreli ve düşük-orta ısılı yemeklerde de rahatlıkla tercih edilebilir.
         </p>
       </div>
 
       <div class="edu-card">
-        <h3>Kalite ve Tadım Bilgileri</h3>
-        <p>
+        <h3 data-i18n="g6_title">Kalite ve Tadım Bilgileri</h3>
+        <p data-i18n="g6_text">
           İyi bir erken hasat zeytinyağında taze çimen, çağla veya yeşil zeytin kokusu (meyvemsilik), dilde hafif acılık ve boğazda hissedilen temiz bir yakıcılık bulunur.
           Yakıcılık bir kusur değil, yağdaki doğal polifenollerin varlığına işaret eden olumlu bir özelliktir.
         </p>
@@ -1102,46 +1154,46 @@
   <!-- İletişim -->
   <section id="iletisim">
     <div class="contact-section">
-      <h2>İletişim</h2>
-      <p style="text-align:center; margin-bottom:8px;">
+      <h2 data-i18n="contact_title">İletişim</h2>
+      <p style="text-align:center; margin-bottom:8px;" data-i18n="contact_intro">
         Bilgi almak, bahçemizi sormak veya bize ulaşmak için WhatsApp’tan ya da aşağıdaki formdan yazabilirsiniz.
       </p>
 
       <div style="text-align:center;">
-        <a href="https://wa.me/905300164111" target="_blank" rel="noopener" class="whatsapp-btn">
+        <a href="https://wa.me/905300164111" target="_blank" rel="noopener" class="whatsapp-btn" data-i18n="contact_wa_btn">
           WhatsApp ile Yaz → 0530 016 4111
         </a>
       </div>
 
       <form id="contact-form">
         <div>
-          <label for="ad">Adınız Soyadınız</label>
-          <input type="text" id="ad" name="Ad" required placeholder="Adınızı yazın">
+          <label for="ad" data-i18n="cf_lbl_name">Adınız Soyadınız</label>
+          <input type="text" id="ad" name="Ad" required placeholder="Adınızı yazın" data-i18n-placeholder="cf_ph_name">
         </div>
 
         <div>
-          <label for="telefon">Telefon</label>
+          <label for="telefon" data-i18n="cf_lbl_phone">Telefon</label>
           <input type="tel" id="telefon" name="Telefon" required placeholder="05xx xxx xx xx">
         </div>
 
         <div>
-          <label for="konu">Konu</label>
+          <label for="konu" data-i18n="cf_lbl_topic">Konu</label>
           <select id="konu" name="Konu">
-            <option value="bilgi">Bilgi almak istiyorum</option>
-            <option value="rezervasyon">Ön rezervasyon hakkında</option>
-            <option value="diger">Diğer</option>
+            <option value="bilgi" data-i18n="cf_opt_info">Bilgi almak istiyorum</option>
+            <option value="rezervasyon" data-i18n="cf_opt_res">Ön rezervasyon hakkında</option>
+            <option value="diger" data-i18n="cf_opt_other">Diğer</option>
           </select>
         </div>
 
         <div>
-          <label for="mesaj">Mesajınız</label>
-          <textarea id="mesaj" name="Mesaj" required placeholder="Mesajınızı yazın..."></textarea>
+          <label for="mesaj" data-i18n="cf_lbl_msg">Mesajınız</label>
+          <textarea id="mesaj" name="Mesaj" required placeholder="Mesajınızı yazın..." data-i18n-placeholder="cf_ph_msg"></textarea>
         </div>
 
-        <button type="submit">WhatsApp ile Gönder</button>
+        <button type="submit" data-i18n="cf_btn_submit">WhatsApp ile Gönder</button>
       </form>
 
-      <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:#777;">
+      <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:#777;" data-i18n="contact_note">
         En hızlı dönüş için WhatsApp’ı tercih edebilirsiniz.
       </p>
     </div>
@@ -1151,12 +1203,470 @@
   <footer>
     <div class="brand">POLO OLIVE</div>
     <p>Beyce / Manisa</p>
-    <p style="margin-top:10px; font-size:0.85rem;">
+    <p style="margin-top:10px; font-size:0.85rem;" data-i18n="footer_copy">
       © 2026 Polo Olive — Tüm hakları saklıdır
     </p>
   </footer>
 
   <script>
+    // =========================================================
+    // DİL DESTEĞİ (TR / EN / IT)
+    // =========================================================
+    const TRANSLATIONS = {
+      tr: {
+        page_title: "Polo Olive | Manisa Beyce Zeytinyağı",
+        nav_home: "Ana Sayfa",
+        nav_orchard: "Bahçemiz",
+        nav_oil: "Zeytinyağımız",
+        nav_reservation: "Hasat ve Rezervasyon",
+        nav_guide: "Zeytinyağı Rehberi",
+        nav_contact: "İletişim",
+        hero_tagline: "Manisa Beyce’den sofranıza",
+        hero_sub: "Yalnızca bir zeytinyağı değil, belirli bir bahçenin ve emeğin yıl boyu süren hikâyesi.",
+        hero_meta: "Erken Hasat • Soğuk Sıkım • Asit %0,2–0,3",
+        story_title: "Polo Olive Hikâyesi",
+        story_p1: "Manisa’nın Beyce arazisinde yetişen yaklaşık 220 ağacımızın zeytinlerini kendi elimizle hasat edip soğuk sıkım yöntemiyle zeytinyağına dönüştürüyoruz.",
+        story_p2: "Şu an ürettiğimiz yağları eşe dosta ve bu bahçenin hikâyesini paylaşan dostlarımıza ulaştırıyoruz. Bu sayfa, yalnızca şişeyi değil; zeytinin daldaki gelişimini, hasat günlerini ve sıkım sürecini de şeffaf biçimde takip edebilmeniz için var.",
+        story_p3: "İleride arazimizi büyüttüğümüzde, aynı özeni koruyarak daha fazla insana ulaştırmayı hedefliyoruz. <strong>Polo Olive</strong>, bu yolculuğun ilk adımı.",
+        update_box_title: "Bahçeden Son Güncelleme: 2026 Hasadı Tamamlandı",
+        update_box_text: "10–11 Ekim 2026 tarihlerinde yapılan hasatta 2.813 kg Trilye zeytinden 518 kg zeytinyağı elde edildi. Ayrıca yaklaşık 100 kg Edremit sofralık zeytin ayrıldı. Yeni sezon ön rezervasyon taleplerinizi panodan iletebilirsiniz.",
+        update_box_cta: "Hasat & Rezervasyon Panosu →",
+        test_title: "Deneyenlerden",
+        test_intro: "İlk hasadımızı paylaştığımız dostlarımızdan birkaç güzel söz.",
+        test_q1: "“Bu zeytinyağı ise biz bugüne kadar ne yemişiz?”",
+        test_q2: "“Harikulade bir zeytinyağı, çok teşekkür ederim. Boğazımı yaka yaka yedim. Toplam lezzeti çok iyiydi.”",
+        test_q3: "“Reis bu bambaşka bir şey ya! Şahi reisin zeytinyağı olmadan uçamıyorum.”",
+        orchard_title: "Bahçemiz",
+        orchard_intro: "Manisa Beyce’deki bahçemizde yaklaşık 220 zeytin ağacımız bulunuyor. Ana ürünümüzü Trilye zeytinlerinden elde ettiğimiz zeytinyağı oluşturuyor; Edremit zeytinlerimiz ise sofralık olarak değerlendirilip dostlarla paylaşılıyor.",
+        orchard_table_title: "Ağaç Varlığı ve Çeşitler",
+        ot_col_variety: "Çeşit",
+        ot_col_count: "Ağaç Sayısı",
+        ot_col_use: "Kullanım",
+        ot_trilye_use: "Yağlık zeytin",
+        ot_edremit_count: "Yaklaşık 10",
+        ot_edremit_use: "Sofralık zeytin",
+        ot_total: "Toplam",
+        ot_total_count: "Yaklaşık 220",
+        orchard_note: "Bahçedeki her çalışmayı mevsim mevsim kayıt altına alıyor; hasat dışındaki aylarda da toprağın ve ağaçların durumunu burada paylaşıyoruz.",
+        updates_title: "Yıl Boyunca Bahçeden Güncellemeler",
+        upd_1_tag: "Kış · Güncelleme Alanı",
+        upd_1_title: "Budama",
+        upd_1_text: "Ağaçların hava alması ve güneş görmesi için yapılan kış budaması çalışmaları hasat sonrası planlanır.",
+        upd_2_tag: "İlkbahar · Güncelleme Alanı",
+        upd_2_title: "Sulama ve Bakım",
+        upd_2_text: "Toprak bakımı, yabancı ot kontrolü ve ihtiyaç halinde sulama adımları bu bölümde paylaşılır.",
+        upd_3_tag: "Bahar · Güncelleme Alanı",
+        upd_3_title: "Çiçeklenme ve Zeytinlerin Gelişimi",
+        upd_3_text: "Çiçek tutumu ve yaz boyunca danelerin büyüme süreci fotoğraflarla kayıt altına alınır.",
+        upd_4_tag: "Ekim 2026 · Tamamlandı",
+        upd_4_title: "Hasat, Sıkım ve Üretim",
+        upd_4_text: "10–11 Ekim 2026 tarihlerinde 2.813 kg Trilye zeytin toplanarak 518 kg zeytinyağı elde edildi.",
+        oil_title: "Zeytinyağımız",
+        oil_intro: "Erken hasat edilen Trilye zeytinlerimizden, 24,8 °C’de soğuk ekstraksiyon yöntemiyle üretilen sınırlı hasat zeytinyağımız.",
+        prod_title: "POLO OLIVE — 2026 HASADI",
+        prod_desc: "Manisa Beyce’de erken hasat edilen Trilye zeytinlerinden, 24,8 °C’de soğuk ekstraksiyon yöntemiyle elde edildi.",
+        spec_1: "Erken Hasat",
+        spec_2: "Soğuk Sıkım · 24,8 °C",
+        spec_3: "Asitlik: %0,2–0,3",
+        prod_badge: "SINIRLI HASAT",
+        hr_title: "2026 Hasat Raporu",
+        hr_intro: "10–11 Ekim 2026 · Beyce, Manisa",
+        hr_stat_1: "Toplanan yağlık zeytin",
+        hr_stat_2: "Elde edilen zeytinyağı",
+        hr_stat_3: "Ağırlık bazında yağ verimi",
+        hr_stat_4: "Her iki partide asitlik",
+        hr_col_info: "Bilgi",
+        hr_col_d1: "İlk gün (10 Ekim)",
+        hr_col_d2: "İkinci gün (11 Ekim)",
+        hr_col_tot: "Toplam",
+        hr_row_olives: "Toplanan zeytin",
+        hr_row_oil: "Elde edilen yağ",
+        hr_row_acid: "Asitlik",
+        hr_sub1_title: "Sofralık Zeytin: Yaklaşık 100 kg",
+        hr_sub1_text: "Aynı bahçeden Edremit çeşidi sofralık zeytin elde edildi. Yağlık zeytin miktarından ayrı tutulmaktadır.",
+        hr_sub2_title: "Geçen Yılın Üretimi: Yaklaşık 560 L",
+        hr_sub2_text: "Önceki hasat sezonunda elde edilen zeytinyağı miktarı litre bazında yaklaşık 560 L olarak kaydedildi.",
+        hr_note: "<strong>Sıkım ve Ölçü Birimi Notu:</strong> İlk gün hasadı aynı gün, hasat tamamlandıktan yaklaşık iki saat sonra sıkıldı. İkinci gün hasadı fabrikadaki teknik bir aksaklık nedeniyle ertesi gün sıkıma alındı. Her iki partide de asitlik %0,3 veya altında gerçekleşti. 2026 hasadında elde edilen yağ miktarı yoğunluk bilgisi olmadan litreye çevrilmeden <strong>518 kg</strong> olarak kaydedilmiştir.",
+        res_title: "Hasat ve Rezervasyon",
+        res_intro: "Gelecek hasat için ön rezervasyon talebinizi bırakabilir ve toplam talep durumunu buradan şeffafça takip edebilirsiniz.",
+        res_disclaimer: "<strong>Önemli bilgi:</strong> Burada yer alan kayıtlar, hasat gerçekleşip üretim miktarı netleşene kadar kesin sipariş değil, <strong>ön rezervasyon talebi</strong> niteliğindedir. Üyelik, şifre veya hesap oluşturmanız gerekmez.",
+        res_stat_expected: "Beklenen üretim (L)",
+        res_stat_total: "Toplam rezervasyon talebi",
+        res_stat_remaining: "Kalan tahmini miktar (L)",
+        res_stat_ratio: "Talep / Üretim oranı",
+        res_pending_forecast: "Üretim tahmini henüz açıklanmadı",
+        res_waiting_forecast: "Tahmin bekleniyor",
+        res_progress_label: "Rezervasyon doluluk oranı",
+        res_form_title: "Ön Rezervasyon Formu",
+        res_lbl_name: "İsim",
+        res_ph_name: "Adınız veya hitap edilmesini istediğiniz isim",
+        res_lbl_liters: "Talep edilen miktar (Litre)",
+        res_ph_liters: "Örn: 5",
+        res_lbl_phone: 'Telefon numarası <span style="font-weight:400; color:#68715e;">(Yalnızca talep doğrulama ve teslimat için)</span>',
+        res_lbl_consent: "Adımın herkese açık rezervasyon listesinde gösterilmesine izin veriyorum.",
+        res_btn_submit: "Ön Rezervasyon Talebi Gönder",
+        res_btn_sending: "Gönderiliyor...",
+        res_list_title: "Rezervasyon Listesi",
+        res_list_note: "Yalnızca adının yayınlanmasına açık onay veren dostlarımızın talepleri burada listelenir.",
+        res_empty_list: "Henüz yayınlanan ön rezervasyon kaydı bulunmuyor.",
+        res_err_name: "Lütfen geçerli bir isim yazın.",
+        res_err_phone: "Lütfen geçerli bir telefon numarası yazın.",
+        res_err_liters: "Lütfen 1 ile 200 litre arasında geçerli bir miktar girin.",
+        res_msg_sending: "Talebiniz iletiliyor...",
+        res_msg_success: "Ön rezervasyon talebiniz alındı. Teşekkür ederiz!",
+        res_msg_error: "Talep gönderilirken bir hata oluştu. Lütfen biraz sonra tekrar deneyin veya WhatsApp üzerinden ulaşın.",
+        res_msg_preview: "Google Apps Script bağlantısı henüz tanımlanmadığı için bu talep test modunda kaydedilmedi. Altyapı bağlandığında talepler doğrudan Google Sheets’e yazılacaktır.",
+        guide_title: "Zeytinyağı Rehberi",
+        guide_intro: "Zeytinyağının üretim yöntemleri, saklama koşulları ve tadım üzerine kısa bilgiler.",
+        g1_title: "Erken Hasat Nedir?",
+        g1_text: "Erken hasat, zeytinlerin henüz tam olgunlaşmadan (yeşil veya dönüm döneminde) toplanmasıdır. Bu dönemde zeytinler daha yüksek polifenol ve antioksidan içerir. Yağ daha yoğun aromalı, biraz daha acı ve yakıcı olur. Polo Olive 2026 hasadı 10–11 Ekim tarihlerinde erken hasat olarak gerçekleştirildi.",
+        g2_title: "Soğuk Sıkım Nedir?",
+        g2_text: "Soğuk sıkım, zeytinlerin 27 °C’nin altında işlenmesidir. Yüksek sıcaklık yağın doğal tadını, kokusunu ve besin değerlerini olumsuz etkiler. Polo Olive, <strong>24,8 °C</strong>’de soğuk sıkımla elde edilmiştir.",
+        g3_title: "Asit Oranı Neden Önemli?",
+        g3_text: "Serbest yağ asitliği, zeytinyağının kimyasal kalite değerlendirmesindeki ölçütlerden biridir. Düşük bir değer olumlu bir göstergedir; ancak tek başına yağın sınıfını belirlemez. Aroma, duyusal özellikler ve diğer kimyasal parametreler birlikte değerlendirilir. <strong>Polo Olive 2026 hasadı:</strong> İlk gün %0,2–0,3, ikinci gün %0,3.",
+        g4_title: "Saklama Koşulları",
+        g4_text: "Zeytinyağının üç temel düşmanı ışık, ısı ve havadır. Yağınızı koyu renkli cam şişe veya gıda uyumlu teneke içinde, ağzı sıkıca kapalı olarak serin ve karanlık bir dolapta (yaklaşık 15–20 °C aralığında), ocak ve fırından uzak bir yerde saklamanız önerilir.",
+        g5_title: "Kullanım Önerileri",
+        g5_text: "Erken hasat zeytinyağının taze aromalarını en iyi şekilde hissetmek için kahvaltılarda, salatalarda ve piştikten sonra yemeklerin üzerine çiğ olarak gezdirerek kullanabilirsiniz. Kısa süreli ve düşük-orta ısılı yemeklerde de rahatlıkla tercih edilebilir.",
+        g6_title: "Kalite ve Tadım Bilgileri",
+        g6_text: "İyi bir erken hasat zeytinyağında taze çimen, çağla veya yeşil zeytin kokusu (meyvemsilik), dilde hafif acılık ve boğazda hissedilen temiz bir yakıcılık bulunur. Yakıcılık bir kusur değil, yağdaki doğal polifenollerin varlığına işaret eden olumlu bir özelliktir.",
+        contact_title: "İletişim",
+        contact_intro: "Bilgi almak, bahçemizi sormak veya bize ulaşmak için WhatsApp’tan ya da aşağıdaki formdan yazabilirsiniz.",
+        contact_wa_btn: "WhatsApp ile Yaz → 0530 016 4111",
+        cf_lbl_name: "Adınız Soyadınız",
+        cf_ph_name: "Adınızı yazın",
+        cf_lbl_phone: "Telefon",
+        cf_lbl_topic: "Konu",
+        cf_opt_info: "Bilgi almak istiyorum",
+        cf_opt_res: "Ön rezervasyon hakkında",
+        cf_opt_other: "Diğer",
+        cf_lbl_msg: "Mesajınız",
+        cf_ph_msg: "Mesajınızı yazın...",
+        cf_btn_submit: "WhatsApp ile Gönder",
+        contact_note: "En hızlı dönüş için WhatsApp’ı tercih edebilirsiniz.",
+        footer_copy: "© 2026 Polo Olive — Tüm hakları saklıdır",
+        wa_prefix: "Polo Olive web sitesinden yeni mesaj",
+        wa_name: "Ad Soyad",
+        wa_phone: "Telefon",
+        wa_topic: "Konu",
+        wa_msg: "Mesaj"
+      },
+      en: {
+        page_title: "Polo Olive | Manisa Beyce Olive Oil",
+        nav_home: "Home",
+        nav_orchard: "Orchard",
+        nav_oil: "Olive Oil",
+        nav_reservation: "Harvest & Reservation",
+        nav_guide: "Guide",
+        nav_contact: "Contact",
+        hero_tagline: "From Manisa Beyce to your table",
+        hero_sub: "Not just an olive oil, but the year-round story of a specific orchard and honest labor.",
+        hero_meta: "Early Harvest • Cold Pressed • Acidity 0.2–0.3%",
+        story_title: "The Polo Olive Story",
+        story_p1: "We hand-harvest the olives from our approximately 220 trees in Beyce, Manisa, and turn them into olive oil through cold extraction.",
+        story_p2: "At this stage, we share our oil with friends, family, and those who follow the story of this orchard. This page exists so you can transparently follow not just the bottle, but the growth of the olives on the branch, the harvest days, and the pressing process.",
+        story_p3: "When we expand our land in the future, we aim to reach more people while keeping the exact same care. <strong>Polo Olive</strong> is the first step of that journey.",
+        update_box_title: "Latest Orchard Update: 2026 Harvest Complete",
+        update_box_text: "During the harvest on October 10–11, 2026, 2,813 kg of Trilye olives yielded 518 kg of olive oil. Around 100 kg of Edremit table olives were also set aside. You can submit pre-harvest reservation requests via the dashboard below.",
+        update_box_cta: "Harvest & Reservation Dashboard →",
+        test_title: "From Those Who Tried It",
+        test_intro: "A few kind words from friends we shared our first harvest with.",
+        test_q1: "“If this is olive oil, what have we been eating until now?”",
+        test_q2: "“A wonderful olive oil, thank you so much. Loved the peppery finish in the throat. The overall flavor was fantastic.”",
+        test_q3: "“This is something else entirely! I can't get enough of this olive oil.”",
+        orchard_title: "Our Orchard",
+        orchard_intro: "Our orchard in Beyce, Manisa has approximately 220 olive trees. Our main product is olive oil pressed from Trilye olives, while our Edremit olives are cured as table olives and shared with friends.",
+        orchard_table_title: "Trees & Varieties",
+        ot_col_variety: "Variety",
+        ot_col_count: "Tree Count",
+        ot_col_use: "Use",
+        ot_trilye_use: "Oil olives",
+        ot_edremit_count: "Approx. 10",
+        ot_edremit_use: "Table olives",
+        ot_total: "Total",
+        ot_total_count: "Approx. 220",
+        orchard_note: "We record every step in the orchard season by season, sharing the condition of the soil and trees throughout the year.",
+        updates_title: "Year-Round Orchard Updates",
+        upd_1_tag: "Winter · Update Area",
+        upd_1_title: "Pruning",
+        upd_1_text: "Winter pruning is planned after harvest to improve airflow and sunlight across the canopy.",
+        upd_2_tag: "Spring · Update Area",
+        upd_2_title: "Irrigation & Care",
+        upd_2_text: "Soil care, weed control, and irrigation steps (as needed) are shared in this section.",
+        upd_3_tag: "Late Spring · Update Area",
+        upd_3_title: "Flowering & Fruit Development",
+        upd_3_text: "Fruit set and the summer growth of the olives are documented with photos.",
+        upd_4_tag: "October 2026 · Completed",
+        upd_4_title: "Harvest, Pressing & Production",
+        upd_4_text: "On October 10–11, 2026, 2,813 kg of Trilye olives were harvested, yielding 518 kg of olive oil.",
+        oil_title: "Our Olive Oil",
+        oil_intro: "Our limited-harvest olive oil, cold-extracted at 24.8 °C from early-harvested Trilye olives.",
+        prod_title: "POLO OLIVE — 2026 HARVEST",
+        prod_desc: "Obtained by cold extraction at 24.8 °C from early-harvested Trilye olives in Beyce, Manisa.",
+        spec_1: "Early Harvest",
+        spec_2: "Cold Pressed · 24.8 °C",
+        spec_3: "Acidity: 0.2–0.3%",
+        prod_badge: "LIMITED HARVEST",
+        hr_title: "2026 Harvest Report",
+        hr_intro: "October 10–11, 2026 · Beyce, Manisa",
+        hr_stat_1: "Oil olives harvested",
+        hr_stat_2: "Olive oil obtained",
+        hr_stat_3: "Oil yield by weight",
+        hr_stat_4: "Acidity in both lots",
+        hr_col_info: "Metric",
+        hr_col_d1: "Day 1 (Oct 10)",
+        hr_col_d2: "Day 2 (Oct 11)",
+        hr_col_tot: "Total",
+        hr_row_olives: "Olives harvested",
+        hr_row_oil: "Oil obtained",
+        hr_row_acid: "Acidity",
+        hr_sub1_title: "Table Olives: Approx. 100 kg",
+        hr_sub1_text: "Edremit variety table olives were harvested from the same orchard and kept separate from oil olives.",
+        hr_sub2_title: "Previous Year's Yield: Approx. 560 L",
+        hr_sub2_text: "The previous harvest season produced approximately 560 liters of olive oil.",
+        hr_note: "<strong>Pressing & Unit Note:</strong> Day 1 olives were pressed the same day, roughly two hours after harvest. Day 2 olives were pressed the next day due to a technical issue at the mill. Acidity was 0.3% or lower in both lots. The 2026 yield is recorded as <strong>518 kg</strong> without converting to liters using an assumed density.",
+        res_title: "Harvest & Reservation",
+        res_intro: "Leave your pre-harvest reservation request for the upcoming season and transparently track total demand here.",
+        res_disclaimer: "<strong>Important note:</strong> Entries listed here are <strong>pre-reservation requests</strong>, not binding orders, until the harvest is completed and final volume is confirmed. No account, password, or sign-up is required.",
+        res_stat_expected: "Expected production (L)",
+        res_stat_total: "Total requested volume",
+        res_stat_remaining: "Estimated remaining (L)",
+        res_stat_ratio: "Demand / Production ratio",
+        res_pending_forecast: "Forecast not yet announced",
+        res_waiting_forecast: "Awaiting forecast",
+        res_progress_label: "Reservation fill rate",
+        res_form_title: "Pre-Reservation Form",
+        res_lbl_name: "Name",
+        res_ph_name: "Your name or preferred display name",
+        res_lbl_liters: "Requested amount (Liters)",
+        res_ph_liters: "e.g. 5",
+        res_lbl_phone: 'Phone number <span style="font-weight:400; color:#68715e;">(Only for confirmation and delivery)</span>',
+        res_lbl_consent: "I consent to my name being shown on the public reservation list.",
+        res_btn_submit: "Submit Pre-Reservation Request",
+        res_btn_sending: "Sending...",
+        res_list_title: "Reservation List",
+        res_list_note: "Only requests from friends who explicitly consented to public listing appear here.",
+        res_empty_list: "No public pre-reservation entries yet.",
+        res_err_name: "Please enter a valid name.",
+        res_err_phone: "Please enter a valid phone number.",
+        res_err_liters: "Please enter a valid amount between 1 and 200 liters.",
+        res_msg_sending: "Submitting your request...",
+        res_msg_success: "Your pre-reservation request has been received. Thank you!",
+        res_msg_error: "An error occurred while sending your request. Please try again later or contact us via WhatsApp.",
+        res_msg_preview: "Because Google Apps Script is not yet connected, this request was not saved in preview mode.",
+        guide_title: "Olive Oil Guide",
+        guide_intro: "Brief notes on olive oil production methods, storage conditions, and tasting.",
+        g1_title: "What is Early Harvest?",
+        g1_text: "Early harvest means picking olives before they fully ripen (while green or turning color). At this stage, olives contain higher levels of polyphenols and antioxidants, resulting in a more aromatic, slightly bitter, and peppery oil. The 2026 Polo Olive harvest took place on October 10–11.",
+        g2_title: "What is Cold Pressed?",
+        g2_text: "Cold pressing means processing olives below 27 °C. High heat harms the natural flavor, aroma, and nutritional profile of the oil. Polo Olive is cold-extracted at <strong>24.8 °C</strong>.",
+        g3_title: "Why Does Acidity Matter?",
+        g3_text: "Free fatty acidity is one of the chemical quality indicators of olive oil. A low value is a positive sign, though it does not determine the oil's grade on its own—aroma, sensory traits, and other chemical parameters are evaluated together. <strong>Polo Olive 2026 harvest:</strong> Day 1 0.2–0.3%, Day 2 0.3%.",
+        g4_title: "Storage Conditions",
+        g4_text: "The three main enemies of olive oil are light, heat, and air. Store your oil in a dark glass bottle or food-grade tin, tightly sealed, in a cool and dark cupboard (around 15–20 °C), away from stoves and ovens.",
+        g5_title: "Serving Suggestions",
+        g5_text: "To best enjoy the fresh aromas of early-harvest olive oil, drizzle it raw over breakfasts, salads, and cooked dishes just before serving. It can also be used for short, low-to-medium heat cooking.",
+        g6_title: "Quality & Tasting Notes",
+        g6_text: "A good early-harvest olive oil offers fresh grass, green almond, or green olive notes (fruitiness), a gentle bitterness on the tongue, and a clean peppery kick in the throat. That peppery sensation is not a defect—it is a positive sign of natural polyphenols.",
+        contact_title: "Contact",
+        contact_intro: "Reach out via WhatsApp or the form below to ask about our orchard or get in touch.",
+        contact_wa_btn: "Chat on WhatsApp → +90 530 016 4111",
+        cf_lbl_name: "Full Name",
+        cf_ph_name: "Enter your name",
+        cf_lbl_phone: "Phone",
+        cf_lbl_topic: "Subject",
+        cf_opt_info: "I would like information",
+        cf_opt_res: "About pre-reservation",
+        cf_opt_other: "Other",
+        cf_lbl_msg: "Your Message",
+        cf_ph_msg: "Write your message...",
+        cf_btn_submit: "Send via WhatsApp",
+        contact_note: "For the fastest response, feel free to use WhatsApp.",
+        footer_copy: "© 2026 Polo Olive — All rights reserved",
+        wa_prefix: "New message from Polo Olive website",
+        wa_name: "Name",
+        wa_phone: "Phone",
+        wa_topic: "Subject",
+        wa_msg: "Message"
+      },
+      it: {
+        page_title: "Polo Olive | Olio d'Oliva di Manisa Beyce",
+        nav_home: "Home",
+        nav_orchard: "Uliveto",
+        nav_oil: "Olio",
+        nav_reservation: "Raccolto e Prenotazioni",
+        nav_guide: "Guida",
+        nav_contact: "Contatti",
+        hero_tagline: "Da Manisa Beyce alla vostra tavola",
+        hero_sub: "Non solo un olio d'oliva, ma la storia di un uliveto e di un lavoro curato tutto l'anno.",
+        hero_meta: "Raccolta Precoce • Estratto a Freddo • Acidità 0,2–0,3%",
+        story_title: "La Storia di Polo Olive",
+        story_p1: "Raccogliamo a mano le olive dei nostri circa 220 alberi a Beyce, Manisa, e le trasformiamo in olio d'oliva tramite estrazione a freddo.",
+        story_p2: "Attualmente condividiamo il nostro olio con amici, familiari e chi segue la storia di questo uliveto. Questa pagina nasce per permettervi di seguire con trasparenza non solo la bottiglia, ma la crescita delle olive sull'albero, i giorni di raccolta e la frangitura.",
+        story_p3: "Quando in futuro amplieremo il terreno, vogliamo raggiungere più persone mantenendo la stessa cura. <strong>Polo Olive</strong> è il primo passo di questo percorso.",
+        update_box_title: "Ultimo Aggiornamento: Raccolto 2026 Completato",
+        update_box_text: "Durante la raccolta del 10–11 ottobre 2026, da 2.813 kg di olive Trilye abbiamo ottenuto 518 kg di olio. Inoltre sono stati destinati circa 100 kg di olive Edremit da tavola. Potete inviare richieste di pre-prenotazione dal pannello qui sotto.",
+        update_box_cta: "Pannello Raccolto e Prenotazioni →",
+        test_title: "Chi lo ha provato",
+        test_intro: "Qualche parola gentile dagli amici con cui abbiamo condiviso il nostro primo raccolto.",
+        test_q1: "“Se questo è olio d'oliva, cosa abbiamo mangiato finora?”",
+        test_q2: "“Un olio d'oliva meraviglioso, grazie mille. Ottima la nota piccante in gola e il gusto complessivo.”",
+        test_q3: "“Questo è davvero un altro livello! Non riesco più a farne a meno.”",
+        orchard_title: "Il Nostro Uliveto",
+        orchard_intro: "Il nostro uliveto a Beyce, Manisa, conta circa 220 ulivi. Il prodotto principale è l'olio d'oliva dalle olive Trilye, mentre le olive Edremit vengono preparate da tavola e condivise con gli amici.",
+        orchard_table_title: "Alberi e Varietà",
+        ot_col_variety: "Varietà",
+        ot_col_count: "Numero di Alberi",
+        ot_col_use: "Utilizzo",
+        ot_trilye_use: "Olive da olio",
+        ot_edremit_count: "Circa 10",
+        ot_edremit_use: "Olive da tavola",
+        ot_total: "Totale",
+        ot_total_count: "Circa 220",
+        orchard_note: "Registriamo ogni lavoro stagionale in uliveto, condividendo lo stato del terreno e degli alberi durante tutto l'anno.",
+        updates_title: "Aggiornamenti dall'Uliveto",
+        upd_1_tag: "Inverno · Sezione Aggiornamenti",
+        upd_1_title: "Potatura",
+        upd_1_text: "La potatura invernale viene pianificata dopo la raccolta per favorire luce e aerazione della chioma.",
+        upd_2_tag: "Primavera · Sezione Aggiornamenti",
+        upd_2_title: "Irrigazione e Cura",
+        upd_2_text: "Qui condividiamo la cura del terreno, il controllo delle erbe infestanti e l'eventuale irrigazione.",
+        upd_3_tag: "Tarda Primavera · Sezione Aggiornamenti",
+        upd_3_title: "Fioritura e Sviluppo dei Frutti",
+        upd_3_text: "L'allegagione e la crescita estiva delle olive vengono documentate con fotografie.",
+        upd_4_tag: "Ottobre 2026 · Completato",
+        upd_4_title: "Raccolta, Frangitura e Produzione",
+        upd_4_text: "Il 10–11 ottobre 2026 sono stati raccolti 2.813 kg di olive Trilye, ottenendo 518 kg di olio.",
+        oil_title: "Il Nostro Olio",
+        oil_intro: "Il nostro olio d'oliva a produzione limitata, estratto a freddo a 24,8 °C da olive Trilye a raccolta precoce.",
+        prod_title: "POLO OLIVE — RACCOLTO 2026",
+        prod_desc: "Ottenuto tramite estrazione a freddo a 24,8 °C da olive Trilye raccolte precocemente a Beyce, Manisa.",
+        spec_1: "Raccolta Precoce",
+        spec_2: "Estratto a Freddo · 24,8 °C",
+        spec_3: "Acidità: 0,2–0,3%",
+        prod_badge: "RACCOLTO LIMITATO",
+        hr_title: "Rapporto Raccolto 2026",
+        hr_intro: "10–11 ottobre 2026 · Beyce, Manisa",
+        hr_stat_1: "Olive da olio raccolte",
+        hr_stat_2: "Olio d'oliva ottenuto",
+        hr_stat_3: "Resa in peso",
+        hr_stat_4: "Acidità in entrambi i lotti",
+        hr_col_info: "Dato",
+        hr_col_d1: "1° giorno (10 Ott)",
+        hr_col_d2: "2° giorno (11 Ott)",
+        hr_col_tot: "Totale",
+        hr_row_olives: "Olive raccolte",
+        hr_row_oil: "Olio ottenuto",
+        hr_row_acid: "Acidità",
+        hr_sub1_title: "Olive da Tavola: Circa 100 kg",
+        hr_sub1_text: "Olive da tavola varietà Edremit raccolte dallo stesso uliveto e tenute separate dalle olive da olio.",
+        hr_sub2_title: "Produzione Anno Precedente: Circa 560 L",
+        hr_sub2_text: "Nella stagione precedente sono stati prodotti circa 560 litri di olio d'oliva.",
+        hr_note: "<strong>Nota su Frangitura e Unità di Misura:</strong> Le olive del primo giorno sono state molite lo stesso giorno, circa due ore dopo la raccolta. Quelle del secondo giorno il giorno successivo per un imprevisto tecnico al frantoio. In entrambi i lotti l'acidità è risultata pari o inferiore allo 0,3%. La resa 2026 è registrata come <strong>518 kg</strong> senza conversione stimata in litri.",
+        res_title: "Raccolto e Prenotazioni",
+        res_intro: "Lascia la tua richiesta di pre-prenotazione per il prossimo raccolto e segui in trasparenza la domanda totale.",
+        res_disclaimer: "<strong>Nota importante:</strong> Le voci presenti sono <strong>richieste di pre-prenotazione</strong> e non ordini definitivi finché il raccolto non sarà completato e la quantità confermata. Non serve registrazione né password.",
+        res_stat_expected: "Produzione prevista (L)",
+        res_stat_total: "Richiesta totale",
+        res_stat_remaining: "Quantità stimata residua (L)",
+        res_stat_ratio: "Rapporto Domanda / Produzione",
+        res_pending_forecast: "Previsione non ancora pubblicata",
+        res_waiting_forecast: "In attesa di previsione",
+        res_progress_label: "Tasso di prenotazione",
+        res_form_title: "Modulo di Pre-Prenotazione",
+        res_lbl_name: "Nome",
+        res_ph_name: "Il tuo nome",
+        res_lbl_liters: "Quantità richiesta (Litri)",
+        res_ph_liters: "Es: 5",
+        res_lbl_phone: 'Numero di telefono <span style="font-weight:400; color:#68715e;">(Solo per conferma e consegna)</span>',
+        res_lbl_consent: "Acconsento a mostrare il mio nome nella lista pubblica delle prenotazioni.",
+        res_btn_submit: "Invia Richiesta di Pre-Prenotazione",
+        res_btn_sending: "Invio in corso...",
+        res_list_title: "Lista Prenotazioni",
+        res_list_note: "Qui compaiono solo le richieste degli amici che hanno dato consenso esplicito alla pubblicazione.",
+        res_empty_list: "Non ci sono ancora pre-prenotazioni pubbliche.",
+        res_err_name: "Inserisci un nome valido.",
+        res_err_phone: "Inserisci un numero di telefono valido.",
+        res_err_liters: "Inserisci una quantità valida tra 1 e 200 litri.",
+        res_msg_sending: "Invio della richiesta...",
+        res_msg_success: "La tua richiesta di pre-prenotazione è stata ricevuta. Grazie!",
+        res_msg_error: "Si è verificato un errore durante l'invio. Riprova più tardi o contattaci su WhatsApp.",
+        res_msg_preview: "Google Apps Script non è ancora collegato: richiesta non salvata in modalità anteprima.",
+        guide_title: "Guida all'Olio d'Oliva",
+        guide_intro: "Brevi informazioni su produzione, conservazione e degustazione dell'olio d'oliva.",
+        g1_title: "Cos'è la Raccolta Precoce?",
+        g1_text: "La raccolta precoce consiste nel cogliere le olive prima della piena maturazione (verdi o all'invaiatura). In questa fase le olive sono più ricche di polifenoli e antiossidanti, regalando un olio più profumato, leggermente amaro e piccante. Il raccolto 2026 di Polo Olive si è svolto il 10–11 ottobre.",
+        g2_title: "Cos'è l'Estrazione a Freddo?",
+        g2_text: "L'estrazione a freddo avviene lavorando le olive sotto i 27 °C. Temperature elevate compromettono profumo, gusto e proprietà nutrizionali. Polo Olive è estratto a freddo a <strong>24,8 °C</strong>.",
+        g3_title: "Perché Conta l'Acidità?",
+        g3_text: "L'acidità libera è uno degli indicatori chimici di qualità dell'olio d'oliva. Un valore basso è positivo, ma da solo non basta a definire la qualità: aroma, caratteristiche sensoriali e altri parametri chimici vanno valutati insieme. <strong>Polo Olive raccolto 2026:</strong> 1° giorno 0,2–0,3%, 2° giorno 0,3%.",
+        g4_title: "Conservazione",
+        g4_text: "I tre principali nemici dell'olio sono luce, calore e aria. Conservalo in bottiglie di vetro scuro o lattine per alimenti ben chiuse, in un luogo fresco e buio (circa 15–20 °C), lontano da fornelli e forno.",
+        g5_title: "Consigli d'Uso",
+        g5_text: "Per apprezzare al meglio i profumi freschi dell'olio a raccolta precoce, usalo a crudo su pane, insalate e piatti appena impiattati. Ottimo anche per cotture brevi a fuoco basso-medio.",
+        g6_title: "Qualità e Degustazione",
+        g6_text: "Un buon olio precoce presenta note di erba fresca, mandorla verde o oliva verde (fruttato), un leggero amaro sulla lingua e un piccante pulito in gola. Il piccante non è un difetto, ma il segno naturale della presenza di polifenoli.",
+        contact_title: "Contatti",
+        contact_intro: "Per informazioni sull'uliveto o per scriverci, usa WhatsApp o il modulo qui sotto.",
+        contact_wa_btn: "Scrivici su WhatsApp → +90 530 016 4111",
+        cf_lbl_name: "Nome e Cognome",
+        cf_ph_name: "Inserisci il tuo nome",
+        cf_lbl_phone: "Telefono",
+        cf_lbl_topic: "Oggetto",
+        cf_opt_info: "Desidero informazioni",
+        cf_opt_res: "Info pre-prenotazioni",
+        cf_opt_other: "Altro",
+        cf_lbl_msg: "Messaggio",
+        cf_ph_msg: "Scrivi il tuo messaggio...",
+        cf_btn_submit: "Invia su WhatsApp",
+        contact_note: "Per una risposta più rapida puoi scriverci direttamente su WhatsApp.",
+        footer_copy: "© 2026 Polo Olive — Tutti i diritti riservati",
+        wa_prefix: "Nuovo messaggio dal sito Polo Olive",
+        wa_name: "Nome",
+        wa_phone: "Telefono",
+        wa_topic: "Oggetto",
+        wa_msg: "Messaggio"
+      }
+    };
+
+    let currentLang = localStorage.getItem('polo_olive_lang') || 'tr';
+    if (!TRANSLATIONS[currentLang]) currentLang = 'tr';
+    let lastDashboardData = { totalLiters: 0, expectedLiters: null, publicEntries: [] };
+
+    function t(key) {
+      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.tr[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('polo_olive_lang', lang);
+      document.documentElement.lang = lang;
+      document.title = t('page_title');
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        el.innerHTML = t(el.dataset.i18nHtml);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+
+      updateDashboard(lastDashboardData);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
     // =========================================================
     // HASAT VE REZERVASYON AYARLARI
     // Google Apps Script yayınlandığında URL'yi aşağıya yapıştırın.
@@ -1169,6 +1679,7 @@
     const EXPECTED_PRODUCTION_LITERS = null;
 
     function updateDashboard(data) {
+      lastDashboardData = data || lastDashboardData;
       const expectedEl = document.getElementById('expected-liters');
       const totalEl = document.getElementById('total-requested');
       const remainingEl = document.getElementById('remaining-liters');
@@ -1191,19 +1702,20 @@
         const remaining = Math.max(0, expected - total);
         remainingEl.classList.remove('pending-text');
         remainingEl.textContent = `${remaining} L`;
-        const ratio = Math.min(100, Math.round((total / expected) * 100));
+        const ratioVal = Math.round((total / expected) * 100);
+        const ratioBar = Math.min(100, ratioVal);
         ratioEl.classList.remove('pending-text');
-        ratioEl.textContent = `%${Math.round((total / expected) * 100)}`;
+        ratioEl.textContent = currentLang === 'tr' ? `%${ratioVal}` : `${ratioVal}%`;
         progressWrap.style.display = 'block';
-        progressFill.style.width = `${ratio}%`;
-        progressText.textContent = `%${Math.round((total / expected) * 100)}`;
+        progressFill.style.width = `${ratioBar}%`;
+        progressText.textContent = currentLang === 'tr' ? `%${ratioVal}` : `${ratioVal}%`;
       } else {
         expectedEl.classList.add('pending-text');
-        expectedEl.textContent = 'Üretim tahmini henüz açıklanmadı';
+        expectedEl.textContent = t('res_pending_forecast');
         remainingEl.classList.add('pending-text');
-        remainingEl.textContent = 'Tahmin bekleniyor';
+        remainingEl.textContent = t('res_waiting_forecast');
         ratioEl.classList.add('pending-text');
-        ratioEl.textContent = 'Tahmin bekleniyor';
+        ratioEl.textContent = t('res_waiting_forecast');
         progressWrap.style.display = 'none';
       }
 
@@ -1212,7 +1724,7 @@
       if (entries.length === 0) {
         const li = document.createElement('li');
         li.className = 'empty-list-msg';
-        li.textContent = 'Henüz yayınlanan ön rezervasyon kaydı bulunmuyor.';
+        li.textContent = t('res_empty_list');
         listEl.appendChild(li);
       } else {
         entries.forEach(item => {
@@ -1260,30 +1772,30 @@
 
       if (!name || name.length < 2) {
         statusEl.className = 'status-msg error';
-        statusEl.textContent = 'Lütfen geçerli bir isim yazın.';
+        statusEl.textContent = t('res_err_name');
         return;
       }
       if (!phone || phone.length < 7) {
         statusEl.className = 'status-msg error';
-        statusEl.textContent = 'Lütfen geçerli bir telefon numarası yazın.';
+        statusEl.textContent = t('res_err_phone');
         return;
       }
       if (!Number.isFinite(liters) || liters < 1 || liters > 200) {
         statusEl.className = 'status-msg error';
-        statusEl.textContent = 'Lütfen 1 ile 200 litre arasında geçerli bir miktar girin.';
+        statusEl.textContent = t('res_err_liters');
         return;
       }
 
       if (!APPS_SCRIPT_URL) {
         statusEl.className = 'status-msg info';
-        statusEl.textContent = 'Google Apps Script bağlantısı henüz tanımlanmadığı için bu talep test modunda kaydedilmedi. Altyapı bağlandığında talepler doğrudan Google Sheets’e yazılacaktır.';
+        statusEl.textContent = t('res_msg_preview');
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Gönderiliyor...';
+      submitBtn.textContent = t('res_btn_sending');
       statusEl.className = 'status-msg info';
-      statusEl.textContent = 'Talebiniz iletiliyor...';
+      statusEl.textContent = t('res_msg_sending');
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
@@ -1294,22 +1806,20 @@
         const result = await res.json();
         if (result.ok) {
           statusEl.className = 'status-msg success';
-          statusEl.textContent = 'Ön rezervasyon talebiniz alındı. Teşekkür ederiz!';
+          statusEl.textContent = t('res_msg_success');
           event.target.reset();
           await loadReservationData();
         } else {
-          throw new Error(result.error || 'Kayıt oluşturulamadı');
+          throw new Error(result.error || 'Error');
         }
       } catch (err) {
         statusEl.className = 'status-msg error';
-        statusEl.textContent = 'Talep gönderilirken bir hata oluştu. Lütfen biraz sonra tekrar deneyin veya WhatsApp üzerinden ulaşın.';
+        statusEl.textContent = t('res_msg_error');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Ön Rezervasyon Talebi Gönder';
+        submitBtn.textContent = t('res_btn_submit');
       }
     });
-
-    loadReservationData();
 
     // İletişim formu -> WhatsApp
     document.getElementById('contact-form').addEventListener('submit', function (event) {
@@ -1318,9 +1828,12 @@
       const phone = document.getElementById('telefon').value.trim();
       const topic = document.getElementById('konu');
       const message = document.getElementById('mesaj').value.trim();
-      const text = `Polo Olive web sitesinden yeni mesaj\nAd Soyad: ${name}\nTelefon: ${phone}\nKonu: ${topic.options[topic.selectedIndex].text}\nMesaj: ${message}`;
+      const text = `${t('wa_prefix')}\n${t('wa_name')}: ${name}\n${t('wa_phone')}: ${phone}\n${t('wa_topic')}: ${topic.options[topic.selectedIndex].text}\n${t('wa_msg')}: ${message}`;
       window.open(`https://wa.me/905300164111?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
+
+    applyLanguage(currentLang);
+    loadReservationData();
   </script>
 
 </body>
