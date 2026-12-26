@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Polo Olive | Manisa Beyce Zeytinyağı</title>
+  <meta name="description" content="Manisa Beyce’de kendi hasadımızdan Polo Olive zeytinyağı. Erken hasat ve özenli üretim yolculuğumuzu keşfedin.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -27,11 +28,30 @@
     }
 
     nav .logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
       color: #f8f5f0;
-      font-size: 1.4rem;
-      letter-spacing: 3px;
       text-decoration: none;
-      font-weight: 400;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    nav .logo img {
+      display: block;
+      width: 112px;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    nav .logo span {
+      font-family: Arial, sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 5px;
+      padding-left: 5px;
+      margin-top: -1px;
     }
 
     nav ul {
@@ -64,11 +84,20 @@
       padding: 20px;
     }
 
-    .hero h1 {
-      font-size: 4.2rem;
-      letter-spacing: 8px;
-      font-weight: 400;
-      margin-bottom: 14px;
+    .hero-logo {
+      width: min(390px, 72vw);
+      height: auto;
+      filter: brightness(0) invert(1);
+      margin-bottom: 12px;
+    }
+
+    .hero .hero-olive {
+      color: #f8f5f0;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      letter-spacing: 11px;
+      padding-left: 11px;
+      margin: -8px 0 24px;
     }
 
     .hero .tagline {
@@ -292,13 +321,26 @@
 
     /* Responsive */
     @media (max-width: 700px) {
-      nav ul { display: none; }
-      .hero h1 { font-size: 2.6rem; letter-spacing: 4px; }
-      .hero { height: 70vh; }
+      nav { padding: 12px 16px; gap: 14px; align-items: center; }
+      nav .logo img { width: 88px; }
+      nav .logo span { font-size: 0.48rem; letter-spacing: 4px; padding-left: 4px; }
+      nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 14px; }
+      nav a { font-size: 0.78rem; letter-spacing: 0.3px; }
+      .hero { height: 70vh; min-height: 440px; }
+      .hero-logo { width: min(310px, 78vw); }
+      .hero .hero-olive { font-size: 0.82rem; letter-spacing: 8px; padding-left: 8px; }
+      .hero .tagline { font-size: 1.05rem; letter-spacing: 1px; }
+      .hero .location { font-size: 0.82rem; letter-spacing: 1px; }
       section { padding: 50px 20px; }
       .story-box, .product-box, .contact-section, .edu-card { padding: 28px 22px; }
       .product-photos { grid-template-columns: 1fr; }
       .photo-grid img { height: 240px; }
+    }
+
+    @media (max-width: 420px) {
+      nav { align-items: flex-start; }
+      nav ul { max-width: 210px; gap: 6px 11px; }
+      nav a { font-size: 0.72rem; }
     }
   </style>
 </head>
@@ -306,7 +348,10 @@
 
   <!-- Navigation -->
   <nav>
-    <a href="#" class="logo">POLO OLIVE</a>
+    <a href="#" class="logo" aria-label="Polo Olive ana sayfa">
+      <img src="images/polo-wordmark-green.png" alt="Polo">
+      <span>OLIVE</span>
+    </a>
     <ul>
       <li><a href="#hikaye">Hikaye</a></li>
       <li><a href="#urun">Ürün</a></li>
@@ -317,7 +362,8 @@
 
   <!-- Hero -->
   <div class="hero">
-    <h1>POLO OLIVE</h1>
+    <img class="hero-logo" src="images/polo-wordmark-green.png" alt="Polo">
+    <div class="hero-olive">OLIVE</div>
     <div class="tagline">Manisa Beyce’den sofranıza</div>
     <div class="location">Erken Hasat • Soğuk Sıkım • Asit 0.2–0.3</div>
   </div>
@@ -448,7 +494,7 @@
         </a>
       </div>
 
-      <form onsubmit="alert('Mesajınız alındı! En kısa sürede dönüş yapacağız. (Not: Gerçek gönderim için WhatsApp kullanabilirsiniz.)'); return false;">
+      <form id="contact-form">
         
         <div>
           <label for="ad">Adınız Soyadınız</label>
@@ -491,6 +537,19 @@
       © 2026 Polo Olive — Tüm hakları saklıdır
     </p>
   </footer>
+
+  <script>
+    // GitHub Pages is static hosting, so the form sends the entered details to WhatsApp.
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('ad').value.trim();
+      const phone = document.getElementById('telefon').value.trim();
+      const topic = document.getElementById('konu');
+      const message = document.getElementById('mesaj').value.trim();
+      const text = `Polo Olive web sitesinden yeni mesaj\nAd Soyad: ${name}\nTelefon: ${phone}\nKonu: ${topic.options[topic.selectedIndex].text}\nMesaj: ${message}`;
+      window.open(`https://wa.me/905300164111?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  </script>
 
 </body>
 </html>
