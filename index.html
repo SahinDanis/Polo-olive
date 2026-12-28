@@ -551,6 +551,122 @@
       margin: 0;
     }
 
+    .cost-breakdown-box {
+      background: #faf8f4;
+      border: 1px solid #e4dfd2;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin: 0 0 24px;
+    }
+
+    .cost-breakdown-box h4 {
+      color: #2c3a25;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .cost-breakdown-sub {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #68715e;
+      margin-bottom: 18px;
+    }
+
+    .cost-breakdown-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      flex-shrink: 0;
+    }
+
+    .donut-chart {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #3d4f2f 0% 41%,
+        #6b8055 41% 68%,
+        #c9a227 68% 82%,
+        #a88f64 82% 93%,
+        #d7d1c3 93% 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-hole {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: #faf8f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .donut-hole strong {
+      font-size: 0.98rem;
+      color: #2c3a25;
+      line-height: 1.15;
+    }
+
+    .donut-hole span {
+      font-size: 0.72rem;
+      color: #68715e;
+      margin-top: 2px;
+    }
+
+    .cost-legend {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      min-width: 240px;
+      max-width: 340px;
+      flex: 1;
+    }
+
+    .cost-legend li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #3a3f36;
+      border-bottom: 1px dashed #e4dfd2;
+      padding-bottom: 6px;
+    }
+
+    .cost-legend li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .legend-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
     .progress-wrap {
       margin: 14px 0 28px;
     }
@@ -1234,6 +1350,43 @@
         <p class="price-note" data-i18n="est_price_note">Net maliyet hasat ve sıkım tamamlandığında ortaya çıkacaktır.</p>
       </div>
 
+      <div class="cost-breakdown-box" id="cost-breakdown-box">
+        <h4 data-i18n="cb_title">Maliyet Dağılımı (2026 Referansı)</h4>
+        <p class="cost-breakdown-sub" data-i18n="cb_sub">Yalnızca yağlık zeytin üretimine ait doğrudan masrafların oransal dağılımı (TL/€ tutarları yerine şeffaf yüzde paylaşımı).</p>
+        <div class="cost-breakdown-grid">
+          <div class="donut-wrap" aria-label="Maliyet dağılım grafiği">
+            <div class="donut-chart">
+              <div class="donut-hole">
+                <strong>%100</strong>
+                <span data-i18n="cb_center">Doğrudan Üretim</span>
+              </div>
+            </div>
+          </div>
+          <ul class="cost-legend">
+            <li>
+              <span class="legend-label"><span class="legend-dot" style="background:#3d4f2f;"></span><span data-i18n="cb_l1">Hasat işçiliği ve saha giderleri</span></span>
+              <strong>%41</strong>
+            </li>
+            <li>
+              <span class="legend-label"><span class="legend-dot" style="background:#6b8055;"></span><span data-i18n="cb_l2">Sürme, ilaçlama ve ot temizliği</span></span>
+              <strong>%27</strong>
+            </li>
+            <li>
+              <span class="legend-label"><span class="legend-dot" style="background:#c9a227;"></span><span data-i18n="cb_l3">İlaç, gübre ve bakım malzemeleri</span></span>
+              <strong>%14</strong>
+            </li>
+            <li>
+              <span class="legend-label"><span class="legend-dot" style="background:#a88f64;"></span><span data-i18n="cb_l4">Ambalaj (Teneke)</span></span>
+              <strong>%11</strong>
+            </li>
+            <li>
+              <span class="legend-label"><span class="legend-dot" style="background:#d7d1c3;"></span><span data-i18n="cb_l5">Sıkım ücreti (Fabrika)</span></span>
+              <strong>%7</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+
       <div class="progress-wrap" id="progress-wrap" style="display:none;">
         <div class="progress-label">
           <span data-i18n="res_progress_label">Rezervasyon doluluk oranı</span>
@@ -1500,6 +1653,14 @@
         est_price_title: "Tahmini Maliyet (€ / L)",
         est_price_pending: "Yakında paylaşılacak",
         est_price_note: "Net maliyet hasat ve sıkım tamamlandığında ortaya çıkacaktır.",
+        cb_title: "Maliyet Dağılımı (2026 Referansı)",
+        cb_sub: "Yalnızca yağlık zeytin üretimine ait doğrudan masrafların oransal dağılımı (TL/€ tutarları yerine şeffaf yüzde paylaşımı).",
+        cb_center: "Doğrudan Üretim",
+        cb_l1: "Hasat işçiliği ve saha giderleri",
+        cb_l2: "Sürme, ilaçlama ve ot temizliği",
+        cb_l3: "İlaç, gübre ve bakım malzemeleri",
+        cb_l4: "Ambalaj (Teneke)",
+        cb_l5: "Sıkım ücreti (Fabrika)",
         res_progress_label: "Rezervasyon doluluk oranı",
         res_form_title: "Ön Rezervasyon Formu",
         res_lbl_name: "İsim",
@@ -1668,6 +1829,14 @@
         est_price_title: "Estimated Cost (€ / L)",
         est_price_pending: "To be announced soon",
         est_price_note: "The final cost will be determined once harvest and pressing are completed.",
+        cb_title: "Cost Breakdown (2026 Reference)",
+        cb_sub: "Proportional breakdown of direct olive oil production expenses.",
+        cb_center: "Direct Production",
+        cb_l1: "Harvest labor & field expenses",
+        cb_l2: "Plowing, spraying & weed control",
+        cb_l3: "Fertilizer, treatments & care inputs",
+        cb_l4: "Packaging (Tins)",
+        cb_l5: "Pressing fee (Mill)",
         res_progress_label: "Reservation fill rate",
         res_form_title: "Pre-Reservation Form",
         res_lbl_name: "Name",
@@ -1836,6 +2005,14 @@
         est_price_title: "Costo Stimato (€ / L)",
         est_price_pending: "In arrivo a breve",
         est_price_note: "Il costo definitivo sarà determinato una volta completati raccolta e frangitura.",
+        cb_title: "Ripartizione dei Costi (Riferimento 2026)",
+        cb_sub: "Distribuzione percentuale delle spese dirette di produzione dell'olio d'oliva.",
+        cb_center: "Produzione Diretta",
+        cb_l1: "Manodopera raccolta e campo",
+        cb_l2: "Aratura, trattamenti e sfalcio",
+        cb_l3: "Concimi, trattamenti e cura",
+        cb_l4: "Confezionamento (Lattine)",
+        cb_l5: "Molitura (Frantoio)",
         res_progress_label: "Tasso di prenotazione",
         res_form_title: "Modulo di Pre-Prenotazione",
         res_lbl_name: "Nome",
