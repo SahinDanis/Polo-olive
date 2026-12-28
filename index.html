@@ -518,6 +518,39 @@
       color: #5c6356;
     }
 
+    .est-price-box {
+      background: #f8f5ec;
+      border: 1px solid #dfd7c0;
+      border-left: 4px solid #c9a227;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 18px 0 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .est-price-box .price-label {
+      font-weight: 600;
+      color: #2c3a25;
+      font-size: 1rem;
+    }
+
+    .est-price-box .price-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #3d4f2f;
+    }
+
+    .est-price-box .price-note {
+      width: 100%;
+      font-size: 0.86rem;
+      color: #5c6356;
+      margin: 0;
+    }
+
     .progress-wrap {
       margin: 14px 0 28px;
     }
@@ -1195,6 +1228,12 @@
         </div>
       </div>
 
+      <div class="est-price-box" id="est-price-box">
+        <span class="price-label" data-i18n="est_price_title">Tahmini Fiyat Aralığı (€ / L)</span>
+        <span class="price-value" id="est-price-value">—</span>
+        <p class="price-note" data-i18n="est_price_note">Kesin fiyat hasat ve sıkım tamamlandığında netleşecektir. Ödeme hasat günündeki güncel kur üzerinden TL olarak yapılabilir.</p>
+      </div>
+
       <div class="progress-wrap" id="progress-wrap" style="display:none;">
         <div class="progress-label">
           <span data-i18n="res_progress_label">Rezervasyon doluluk oranı</span>
@@ -1458,6 +1497,9 @@
         res_stat_ratio: "Talep / Üretim oranı",
         res_pending_forecast: "Üretim tahmini henüz açıklanmadı",
         res_waiting_forecast: "Tahmin bekleniyor",
+        est_price_title: "Tahmini Fiyat Aralığı (€ / L)",
+        est_price_pending: "Yakında paylaşılacak",
+        est_price_note: "Kesin fiyat hasat ve sıkım tamamlandığında netleşecektir. Ödeme hasat günündeki güncel kur üzerinden TL olarak yapılabilir.",
         res_progress_label: "Rezervasyon doluluk oranı",
         res_form_title: "Ön Rezervasyon Formu",
         res_lbl_name: "İsim",
@@ -1623,6 +1665,9 @@
         res_stat_ratio: "Demand / Production ratio",
         res_pending_forecast: "Forecast not yet announced",
         res_waiting_forecast: "Awaiting forecast",
+        est_price_title: "Estimated Price Range (€ / L)",
+        est_price_pending: "To be announced soon",
+        est_price_note: "Final price will be confirmed after harvest and pressing. Payment can be made in TL at the exchange rate on harvest day.",
         res_progress_label: "Reservation fill rate",
         res_form_title: "Pre-Reservation Form",
         res_lbl_name: "Name",
@@ -1788,6 +1833,9 @@
         res_stat_ratio: "Rapporto Domanda / Produzione",
         res_pending_forecast: "Previsione non ancora pubblicata",
         res_waiting_forecast: "In attesa di previsione",
+        est_price_title: "Fascia di Prezzo Stimata (€ / L)",
+        est_price_pending: "In arrivo a breve",
+        est_price_note: "Il prezzo definitivo sarà confermato dopo la raccolta e la frangitura.",
         res_progress_label: "Tasso di prenotazione",
         res_form_title: "Modulo di Pre-Prenotazione",
         res_lbl_name: "Nome",
@@ -1928,6 +1976,19 @@
       const progressFill = document.getElementById('progress-fill');
       const progressText = document.getElementById('progress-text');
       const listEl = document.getElementById('res-public-list');
+
+      const priceValEl = document.getElementById('est-price-value');
+      if (priceValEl) {
+        const pMin = (typeof data.estPriceMinEur === 'number' && data.estPriceMinEur > 0) ? data.estPriceMinEur : null;
+        const pMax = (typeof data.estPriceMaxEur === 'number' && data.estPriceMaxEur > 0) ? data.estPriceMaxEur : null;
+        if (pMin !== null && pMax !== null) {
+          priceValEl.textContent = `${pMin} – ${pMax} € / L`;
+        } else if (pMin !== null) {
+          priceValEl.textContent = `~${pMin} € / L`;
+        } else {
+          priceValEl.textContent = t('est_price_pending');
+        }
+      }
 
       const total = Number(data.totalLiters || 0);
       totalEl.textContent = `${total} L`;
