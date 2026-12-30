@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Polo Olive | Manisa Beyce Zeytinyağı</title>
-  <meta name="description" content="Manisa Beyce’de kendi hasadımızdan Polo Olive zeytinyağı. Bahçemizi yıl boyunca takip edin, 2026 hasat verilerini inceleyin ve gelecek hasat için ön rezervasyon yapın.">
+  <meta name="description" content="Manisa Beyce’de kendi hasadımızdan Polo Olive zeytinyağı. Bahçemizi yıl boyunca takip edin, 2026 hasat verilerini inceleyin ve 2027 hasadı için ön rezervasyon yapın.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -484,6 +484,67 @@
       border-radius: 12px;
       padding: 38px 36px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .stock-2026-box {
+      background: #f2f6ee;
+      border: 1px solid #c6d6b8;
+      border-left: 5px solid #3d4f2f;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+
+    .stock-2026-badge {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: #3d4f2f;
+      color: #f8f5f0;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .stock-2026-box h3 {
+      margin-bottom: 4px;
+      color: #2c3a25;
+      font-size: 1.18rem;
+    }
+
+    .stock-2026-box p {
+      margin-bottom: 0;
+      font-size: 0.94rem;
+      color: #4a5543;
+      max-width: 520px;
+    }
+
+    .stock-2026-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .stock-2026-amount {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #2c3a25;
+      line-height: 1.1;
+    }
+
+    .stock-2026-amount small {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: #5c6356;
     }
 
     .res-stats {
@@ -975,6 +1036,7 @@
       .res-layout { grid-template-columns: 1fr; }
       .harvest-sub-grid { grid-template-columns: 1fr; }
       .testimonial-grid { grid-template-columns: 1fr; }
+      .stock-2026-right { align-items: flex-start; }
     }
 
     @media (max-width: 700px) {
@@ -1054,7 +1116,7 @@
         <h3 data-i18n="update_box_title">Bahçeden Son Güncelleme: 2026 Hasadı Tamamlandı</h3>
         <p data-i18n="update_box_text">
           10–11 Ekim 2026 tarihlerinde yapılan hasatta 2.813 kg Trilye zeytinden 518 kg zeytinyağı elde edildi.
-          Ayrıca yaklaşık 100 kg Edremit sofralık zeytin ayrıldı. Yeni sezon ön rezervasyon taleplerinizi panodan iletebilirsiniz.
+          Ayrıca yaklaşık 100 kg Edremit sofralık zeytin ayrıldı. Kalan 80 L stoğu ve 2027 ön rezervasyonlarını panodan takip edebilirsiniz.
         </p>
       </div>
       <a href="#rezervasyon" class="cta-btn gold" data-i18n="update_box_cta">Hasat &amp; Rezervasyon Panosu →</a>
@@ -1309,23 +1371,38 @@
   <section id="rezervasyon">
     <h2 data-i18n="res_title">Hasat ve Rezervasyon</h2>
     <p class="section-intro" data-i18n="res_intro">
-      Gelecek hasat için ön rezervasyon talebinizi bırakabilir ve toplam talep durumunu buradan şeffafça takip edebilirsiniz.
+      2026 hasadından kalan mevcut stoğu inceleyebilir, 2027 hasadı için ön rezervasyon talebinizi bırakabilirsiniz.
     </p>
 
     <div class="reservation-panel">
-      <div class="disclaimer-box" data-i18n-html="res_disclaimer">
-        <strong>Önemli bilgi:</strong> Burada yer alan kayıtlar, hasat gerçekleşip üretim miktarı netleşene kadar kesin sipariş değil, <strong>ön rezervasyon talebi</strong> niteliğindedir. Üyelik, şifre veya hesap oluşturmanız gerekmez.
+      <!-- 2026 Hasadı Kalan Stok Kartı -->
+      <div class="stock-2026-box">
+        <div>
+          <span class="stock-2026-badge" data-i18n="stock_2026_badge">Teslimata Hazır</span>
+          <h3 data-i18n="stock_2026_title">2026 Hasadı — Kalan Stok</h3>
+          <p data-i18n="stock_2026_note">
+            Erken hasat, 24,8 °C soğuk sıkım. Mevcut 2026 stoğundan talep etmek için doğrudan iletişime geçebilirsiniz.
+          </p>
+        </div>
+        <div class="stock-2026-right">
+          <div class="stock-2026-amount" id="stock-2026-amount">80 L <small>(16 × 5 L)</small></div>
+          <a href="#iletisim" class="cta-btn" data-i18n="stock_2026_cta">2026 Stoğu İçin Yaz →</a>
+        </div>
       </div>
 
-      <!-- Herkese Açık Hasat Panosu -->
+      <div class="disclaimer-box" data-i18n-html="res_disclaimer">
+        <strong>Önemli bilgi:</strong> Aşağıdaki rezervasyon kayıtları, <strong>2027 hasadı</strong> gerçekleşip üretim miktarı netleşene kadar kesin sipariş değil, <strong>ön rezervasyon talebi</strong> niteliğindedir. Üyelik, şifre veya hesap oluşturmanız gerekmez.
+      </div>
+
+      <!-- Herkese Açık 2027 Hasat Panosu -->
       <div class="res-stats">
         <div class="res-stat">
           <strong id="expected-liters" class="pending-text">Üretim tahmini henüz açıklanmadı</strong>
-          <span data-i18n="res_stat_expected">Beklenen üretim (L)</span>
+          <span data-i18n="res_stat_expected">Beklenen 2027 üretimi (L)</span>
         </div>
         <div class="res-stat">
           <strong id="total-requested">0 L</strong>
-          <span data-i18n="res_stat_total">Toplam rezervasyon talebi</span>
+          <span data-i18n="res_stat_total">2027 toplam rezervasyon talebi</span>
         </div>
         <div class="res-stat">
           <strong id="remaining-liters" class="pending-text">—</strong>
@@ -1382,7 +1459,7 @@
 
       <div class="progress-wrap" id="progress-wrap" style="display:none;">
         <div class="progress-label">
-          <span data-i18n="res_progress_label">Rezervasyon doluluk oranı</span>
+          <span data-i18n="res_progress_label">2027 rezervasyon doluluk oranı</span>
           <span id="progress-text">%0</span>
         </div>
         <div class="progress-bar">
@@ -1393,7 +1470,7 @@
       <div class="res-layout">
         <!-- Rezervasyon Formu -->
         <div class="res-box">
-          <h3 data-i18n="res_form_title">Ön Rezervasyon Formu</h3>
+          <h3 data-i18n="res_form_title">2027 Ön Rezervasyon Formu</h3>
           <form id="reservation-form" style="max-width:100%; margin:0;">
             <div>
               <label for="res-name" data-i18n="res_lbl_name">İsim</label>
@@ -1409,23 +1486,23 @@
             </div>
             <label class="checkbox-row">
               <input type="checkbox" id="res-consent" name="consent">
-              <span data-i18n="res_lbl_consent">Adımın herkese açık rezervasyon listesinde gösterilmesine izin veriyorum.</span>
+              <span data-i18n="res_lbl_consent">Adımın herkese açık 2027 rezervasyon listesinde gösterilmesine izin veriyorum.</span>
             </label>
             <!-- Basit spam koruması (honeypot) -->
             <div class="hp-field" aria-hidden="true">
               <label for="res-website">Bu alanı boş bırakın</label>
               <input type="text" id="res-website" name="website" tabindex="-1" autocomplete="off">
             </div>
-            <button type="submit" id="res-submit-btn" data-i18n="res_btn_submit">Ön Rezervasyon Talebi Gönder</button>
+            <button type="submit" id="res-submit-btn" data-i18n="res_btn_submit">2027 Ön Rezervasyon Talebi Gönder</button>
             <div id="res-status" class="status-msg" role="status"></div>
           </form>
         </div>
 
-        <!-- Herkese Açık İsim Listesi -->
+        <!-- Herkese Açık 2027 İsim Listesi -->
         <div class="res-box">
-          <h3 data-i18n="res_list_title">Rezervasyon Listesi</h3>
+          <h3 data-i18n="res_list_title">2027 Rezervasyon Listesi</h3>
           <p style="font-size:0.9rem; color:#5c6356; margin-bottom:10px;" data-i18n="res_list_note">
-            Yalnızca adının yayınlanmasına açık onay veren dostlarımızın talepleri burada listelenir.
+            Yalnızca adının yayınlanmasına açık onay veren dostlarımızın 2027 hasadı talepleri burada listelenir.
           </p>
           <ul class="res-list" id="res-public-list">
             <li class="empty-list-msg">Henüz yayınlanan ön rezervasyon kaydı bulunmuyor.</li>
@@ -1573,7 +1650,7 @@
         story_p2: "Şu an ürettiğimiz yağları eşe dosta ve bu bahçenin hikâyesini paylaşan dostlarımıza ulaştırıyoruz. Bu sayfa, yalnızca şişeyi değil; zeytinin daldaki gelişimini, hasat günlerini ve sıkım sürecini de şeffaf biçimde takip edebilmeniz için var.",
         story_p3: "İleride arazimizi büyüttüğümüzde, aynı özeni koruyarak daha fazla insana ulaştırmayı hedefliyoruz. <strong>Polo Olive</strong>, bu yolculuğun ilk adımı.",
         update_box_title: "Bahçeden Son Güncelleme: 2026 Hasadı Tamamlandı",
-        update_box_text: "10–11 Ekim 2026 tarihlerinde yapılan hasatta 2.813 kg Trilye zeytinden 518 kg zeytinyağı elde edildi. Ayrıca yaklaşık 100 kg Edremit sofralık zeytin ayrıldı. Yeni sezon ön rezervasyon taleplerinizi panodan iletebilirsiniz.",
+        update_box_text: "10–11 Ekim 2026 tarihlerinde yapılan hasatta 2.813 kg Trilye zeytinden 518 kg zeytinyağı elde edildi. Ayrıca yaklaşık 100 kg Edremit sofralık zeytin ayrıldı. Kalan 80 L stoğu ve 2027 ön rezervasyonlarını panodan takip edebilirsiniz.",
         update_box_cta: "Hasat & Rezervasyon Panosu →",
         test_title: "Deneyenlerden",
         test_intro: "İlk hasadımızı paylaştığımız dostlarımızdan birkaç güzel söz.",
@@ -1634,10 +1711,14 @@
         hr_sub2_text: "Önceki hasat sezonunda elde edilen zeytinyağı miktarı litre bazında yaklaşık 560 L olarak kaydedildi.",
         hr_note: "<strong>Sıkım ve Ölçü Birimi Notu:</strong> İlk gün hasadı aynı gün, hasat tamamlandıktan yaklaşık iki saat sonra sıkıldı. İkinci gün hasadı fabrikadaki teknik bir aksaklık nedeniyle ertesi gün sıkıma alındı. Her iki partide de asitlik %0,3 veya altında gerçekleşti. 2026 hasadında elde edilen yağ miktarı yoğunluk bilgisi olmadan litreye çevrilmeden <strong>518 kg</strong> olarak kaydedilmiştir.",
         res_title: "Hasat ve Rezervasyon",
-        res_intro: "Gelecek hasat için ön rezervasyon talebinizi bırakabilir ve toplam talep durumunu buradan şeffafça takip edebilirsiniz.",
-        res_disclaimer: "<strong>Önemli bilgi:</strong> Burada yer alan kayıtlar, hasat gerçekleşip üretim miktarı netleşene kadar kesin sipariş değil, <strong>ön rezervasyon talebi</strong> niteliğindedir. Üyelik, şifre veya hesap oluşturmanız gerekmez.",
-        res_stat_expected: "Beklenen üretim (L)",
-        res_stat_total: "Toplam rezervasyon talebi",
+        res_intro: "2026 hasadından kalan mevcut stoğu inceleyebilir, 2027 hasadı için ön rezervasyon talebinizi bırakabilirsiniz.",
+        stock_2026_badge: "Teslimata Hazır",
+        stock_2026_title: "2026 Hasadı — Kalan Stok",
+        stock_2026_note: "Erken hasat, 24,8 °C soğuk sıkım. Mevcut 2026 stoğundan talep etmek için doğrudan iletişime geçebilirsiniz.",
+        stock_2026_cta: "2026 Stoğu İçin Yaz →",
+        res_disclaimer: "<strong>Önemli bilgi:</strong> Aşağıdaki rezervasyon kayıtları, <strong>2027 hasadı</strong> gerçekleşip üretim miktarı netleşene kadar kesin sipariş değil, <strong>ön rezervasyon talebi</strong> niteliğindedir. Üyelik, şifre veya hesap oluşturmanız gerekmez.",
+        res_stat_expected: "Beklenen 2027 üretimi (L)",
+        res_stat_total: "2027 toplam rezervasyon talebi",
         res_stat_remaining: "Kalan tahmini miktar (L)",
         res_stat_ratio: "Talep / Üretim oranı",
         res_pending_forecast: "Üretim tahmini henüz açıklanmadı",
@@ -1653,24 +1734,24 @@
         cb_l3: "İlaç, gübre ve bakım malzemeleri",
         cb_l4: "Ambalaj (Teneke)",
         cb_l5: "Sıkım ücreti (Fabrika)",
-        res_progress_label: "Rezervasyon doluluk oranı",
-        res_form_title: "Ön Rezervasyon Formu",
+        res_progress_label: "2027 rezervasyon doluluk oranı",
+        res_form_title: "2027 Ön Rezervasyon Formu",
         res_lbl_name: "İsim",
         res_ph_name: "Adınız veya hitap edilmesini istediğiniz isim",
         res_lbl_liters: "Talep edilen miktar (Litre)",
         res_ph_liters: "Örn: 5",
         res_lbl_phone: 'Telefon numarası <span style="font-weight:400; color:#68715e;">(Yalnızca talep doğrulama ve teslimat için)</span>',
-        res_lbl_consent: "Adımın herkese açık rezervasyon listesinde gösterilmesine izin veriyorum.",
-        res_btn_submit: "Ön Rezervasyon Talebi Gönder",
+        res_lbl_consent: "Adımın herkese açık 2027 rezervasyon listesinde gösterilmesine izin veriyorum.",
+        res_btn_submit: "2027 Ön Rezervasyon Talebi Gönder",
         res_btn_sending: "Gönderiliyor...",
-        res_list_title: "Rezervasyon Listesi",
-        res_list_note: "Yalnızca adının yayınlanmasına açık onay veren dostlarımızın talepleri burada listelenir.",
-        res_empty_list: "Henüz yayınlanan ön rezervasyon kaydı bulunmuyor.",
+        res_list_title: "2027 Rezervasyon Listesi",
+        res_list_note: "Yalnızca adının yayınlanmasına açık onay veren dostlarımızın 2027 hasadı talepleri burada listelenir.",
+        res_empty_list: "Henüz yayınlanan 2027 ön rezervasyon kaydı bulunmuyor.",
         res_err_name: "Lütfen geçerli bir isim yazın.",
         res_err_phone: "Lütfen geçerli bir telefon numarası yazın.",
         res_err_liters: "Lütfen 1 ile 200 litre arasında geçerli bir miktar girin.",
         res_msg_sending: "Talebiniz iletiliyor...",
-        res_msg_success: "Ön rezervasyon talebiniz alındı. Teşekkür ederiz!",
+        res_msg_success: "2027 ön rezervasyon talebiniz alındı. Teşekkür ederiz!",
         res_msg_error: "Talep gönderilirken bir hata oluştu. Lütfen biraz sonra tekrar deneyin veya WhatsApp üzerinden ulaşın.",
         res_msg_preview: "Google Apps Script bağlantısı henüz tanımlanmadığı için bu talep test modunda kaydedilmedi. Altyapı bağlandığında talepler doğrudan Google Sheets’e yazılacaktır.",
         guide_title: "Zeytinyağı Rehberi",
@@ -1748,7 +1829,7 @@
         story_p2: "At this stage, we share our oil with friends, family, and those who follow the story of this orchard. This page exists so you can transparently follow not just the bottle, but the growth of the olives on the branch, the harvest days, and the pressing process.",
         story_p3: "When we expand our land in the future, we aim to reach more people while keeping the exact same care. <strong>Polo Olive</strong> is the first step of that journey.",
         update_box_title: "Latest Orchard Update: 2026 Harvest Complete",
-        update_box_text: "During the harvest on October 10–11, 2026, 2,813 kg of Trilye olives yielded 518 kg of olive oil. Around 100 kg of Edremit table olives were also set aside. You can submit pre-harvest reservation requests via the dashboard below.",
+        update_box_text: "During the harvest on October 10–11, 2026, 2,813 kg of Trilye olives yielded 518 kg of olive oil. Around 100 kg of Edremit table olives were also set aside. View the remaining 80 L stock and 2027 pre-reservations below.",
         update_box_cta: "Harvest & Reservation Dashboard →",
         test_title: "From Those Who Tried It",
         test_intro: "A few kind words from friends we shared our first harvest with.",
@@ -1809,10 +1890,14 @@
         hr_sub2_text: "The previous harvest season produced approximately 560 liters of olive oil.",
         hr_note: "<strong>Pressing & Unit Note:</strong> Day 1 olives were pressed the same day, roughly two hours after harvest. Day 2 olives were pressed the next day due to a technical issue at the mill. Acidity was 0.3% or lower in both lots. The 2026 yield is recorded as <strong>518 kg</strong> without converting to liters using an assumed density.",
         res_title: "Harvest & Reservation",
-        res_intro: "Leave your pre-harvest reservation request for the upcoming season and transparently track total demand here.",
-        res_disclaimer: "<strong>Important note:</strong> Entries listed here are <strong>pre-reservation requests</strong>, not binding orders, until the harvest is completed and final volume is confirmed. No account, password, or sign-up is required.",
-        res_stat_expected: "Expected production (L)",
-        res_stat_total: "Total requested volume",
+        res_intro: "Check the remaining stock from the 2026 harvest and leave your pre-reservation request for the 2027 harvest.",
+        stock_2026_badge: "Ready for Handover",
+        stock_2026_title: "2026 Harvest — Remaining Stock",
+        stock_2026_note: "Early harvest, cold-extracted at 24.8 °C. Reach out directly to reserve from the remaining 2026 stock.",
+        stock_2026_cta: "Inquire for 2026 Stock →",
+        res_disclaimer: "<strong>Important note:</strong> Entries listed below are <strong>pre-reservation requests</strong> for the <strong>2027 harvest</strong>, not binding orders, until the harvest is completed and final volume is confirmed. No account, password, or sign-up is required.",
+        res_stat_expected: "Expected 2027 production (L)",
+        res_stat_total: "2027 total requested volume",
         res_stat_remaining: "Estimated remaining (L)",
         res_stat_ratio: "Demand / Production ratio",
         res_pending_forecast: "Forecast not yet announced",
@@ -1828,24 +1913,24 @@
         cb_l3: "Fertilizer, treatments & care inputs",
         cb_l4: "Packaging (Tins)",
         cb_l5: "Pressing fee (Mill)",
-        res_progress_label: "Reservation fill rate",
-        res_form_title: "Pre-Reservation Form",
+        res_progress_label: "2027 reservation fill rate",
+        res_form_title: "2027 Pre-Reservation Form",
         res_lbl_name: "Name",
         res_ph_name: "Your name or preferred display name",
         res_lbl_liters: "Requested amount (Liters)",
         res_ph_liters: "e.g. 5",
         res_lbl_phone: 'Phone number <span style="font-weight:400; color:#68715e;">(Only for confirmation and delivery)</span>',
-        res_lbl_consent: "I consent to my name being shown on the public reservation list.",
-        res_btn_submit: "Submit Pre-Reservation Request",
+        res_lbl_consent: "I consent to my name being shown on the public 2027 reservation list.",
+        res_btn_submit: "Submit 2027 Pre-Reservation Request",
         res_btn_sending: "Sending...",
-        res_list_title: "Reservation List",
-        res_list_note: "Only requests from friends who explicitly consented to public listing appear here.",
-        res_empty_list: "No public pre-reservation entries yet.",
+        res_list_title: "2027 Reservation List",
+        res_list_note: "Only 2027 harvest requests from friends who explicitly consented to public listing appear here.",
+        res_empty_list: "No public 2027 pre-reservation entries yet.",
         res_err_name: "Please enter a valid name.",
         res_err_phone: "Please enter a valid phone number.",
         res_err_liters: "Please enter a valid amount between 1 and 200 liters.",
         res_msg_sending: "Submitting your request...",
-        res_msg_success: "Your pre-reservation request has been received. Thank you!",
+        res_msg_success: "Your 2027 pre-reservation request has been received. Thank you!",
         res_msg_error: "An error occurred while sending your request. Please try again later or contact us via WhatsApp.",
         res_msg_preview: "Because Google Apps Script is not yet connected, this request was not saved in preview mode.",
         guide_title: "Olive Oil Guide",
@@ -1923,7 +2008,7 @@
         story_p2: "Attualmente condividiamo il nostro olio con amici, familiari e chi segue la storia di questo uliveto. Questa pagina nasce per permettervi di seguire con trasparenza non solo la bottiglia, ma la crescita delle olive sull'albero, i giorni di raccolta e la frangitura.",
         story_p3: "Quando in futuro amplieremo il terreno, vogliamo raggiungere più persone mantenendo la stessa cura. <strong>Polo Olive</strong> è il primo passo di questo percorso.",
         update_box_title: "Ultimo Aggiornamento: Raccolto 2026 Completato",
-        update_box_text: "Durante la raccolta del 10–11 ottobre 2026, da 2.813 kg di olive Trilye abbiamo ottenuto 518 kg di olio. Inoltre sono stati destinati circa 100 kg di olive Edremit da tavola. Potete inviare richieste di pre-prenotazione dal pannello qui sotto.",
+        update_box_text: "Durante la raccolta del 10–11 ottobre 2026, da 2.813 kg di olive Trilye abbiamo ottenuto 518 kg di olio. Inoltre sono stati destinati circa 100 kg di olive Edremit da tavola. Scopri gli 80 L residui e le pre-prenotazioni 2027 qui sotto.",
         update_box_cta: "Pannello Raccolto e Prenotazioni →",
         test_title: "Chi lo ha provato",
         test_intro: "Qualche parola gentile dagli amici con cui abbiamo condiviso il nostro primo raccolto.",
@@ -1984,10 +2069,14 @@
         hr_sub2_text: "Nella stagione precedente sono stati prodotti circa 560 litri di olio d'oliva.",
         hr_note: "<strong>Nota su Frangitura e Unità di Misura:</strong> Le olive del primo giorno sono state molite lo stesso giorno, circa due ore dopo la raccolta. Quelle del secondo giorno il giorno successivo per un imprevisto tecnico al frantoio. In entrambi i lotti l'acidità è risultata pari o inferiore allo 0,3%. La resa 2026 è registrata come <strong>518 kg</strong> senza conversione stimata in litri.",
         res_title: "Raccolto e Prenotazioni",
-        res_intro: "Lascia la tua richiesta di pre-prenotazione per il prossimo raccolto e segui in trasparenza la domanda totale.",
-        res_disclaimer: "<strong>Nota importante:</strong> Le voci presenti sono <strong>richieste di pre-prenotazione</strong> e non ordini definitivi finché il raccolto non sarà completato e la quantità confermata. Non serve registrazione né password.",
-        res_stat_expected: "Produzione prevista (L)",
-        res_stat_total: "Richiesta totale",
+        res_intro: "Controlla la scorta residua del raccolto 2026 e lascia la tua richiesta di pre-prenotazione per il raccolto 2027.",
+        stock_2026_badge: "Pronto per la Consegna",
+        stock_2026_title: "Raccolto 2026 — Scorta Residua",
+        stock_2026_note: "Raccolta precoce, estratto a freddo a 24,8 °C. Contattaci direttamente per la scorta residua 2026.",
+        stock_2026_cta: "Scrivici per il 2026 →",
+        res_disclaimer: "<strong>Nota importante:</strong> Le voci presenti sono <strong>richieste di pre-prenotazione</strong> per il <strong>raccolto 2027</strong> e non ordini definitivi finché il raccolto non sarà completato e la quantità confermata. Non serve registrazione né password.",
+        res_stat_expected: "Produzione prevista 2027 (L)",
+        res_stat_total: "Richiesta totale 2027",
         res_stat_remaining: "Quantità stimata residua (L)",
         res_stat_ratio: "Rapporto Domanda / Produzione",
         res_pending_forecast: "Previsione non ancora pubblicata",
@@ -2003,24 +2092,24 @@
         cb_l3: "Concimi, trattamenti e cura",
         cb_l4: "Confezionamento (Lattine)",
         cb_l5: "Molitura (Frantoio)",
-        res_progress_label: "Tasso di prenotazione",
-        res_form_title: "Modulo di Pre-Prenotazione",
+        res_progress_label: "Tasso di prenotazione 2027",
+        res_form_title: "Modulo di Pre-Prenotazione 2027",
         res_lbl_name: "Nome",
         res_ph_name: "Il tuo nome",
         res_lbl_liters: "Quantità richiesta (Litri)",
         res_ph_liters: "Es: 5",
         res_lbl_phone: 'Numero di telefono <span style="font-weight:400; color:#68715e;">(Solo per conferma e consegna)</span>',
-        res_lbl_consent: "Acconsento a mostrare il mio nome nella lista pubblica delle prenotazioni.",
-        res_btn_submit: "Invia Richiesta di Pre-Prenotazione",
+        res_lbl_consent: "Acconsento a mostrare il mio nome nella lista pubblica delle prenotazioni 2027.",
+        res_btn_submit: "Invia Richiesta di Pre-Prenotazione 2027",
         res_btn_sending: "Invio in corso...",
-        res_list_title: "Lista Prenotazioni",
-        res_list_note: "Qui compaiono solo le richieste degli amici che hanno dato consenso esplicito alla pubblicazione.",
-        res_empty_list: "Non ci sono ancora pre-prenotazioni pubbliche.",
+        res_list_title: "Lista Prenotazioni 2027",
+        res_list_note: "Qui compaiono solo le richieste per il raccolto 2027 degli amici che hanno dato consenso esplicito alla pubblicazione.",
+        res_empty_list: "Non ci sono ancora pre-prenotazioni pubbliche per il 2027.",
         res_err_name: "Inserisci un nome valido.",
         res_err_phone: "Inserisci un numero di telefono valido.",
         res_err_liters: "Inserisci una quantità valida tra 1 e 200 litri.",
         res_msg_sending: "Invio della richiesta...",
-        res_msg_success: "La tua richiesta di pre-prenotazione è stata ricevuta. Grazie!",
+        res_msg_success: "La tua richiesta di pre-prenotazione 2027 è stata ricevuta. Grazie!",
         res_msg_error: "Si è verificato un errore durante l'invio. Riprova più tardi o contattaci su WhatsApp.",
         res_msg_preview: "Google Apps Script non è ancora collegato: richiesta non salvata in modalità anteprima.",
         guide_title: "Guida all'Olio d'Oliva",
@@ -2086,7 +2175,7 @@
 
     let currentLang = localStorage.getItem('polo_olive_lang') || 'tr';
     if (!TRANSLATIONS[currentLang]) currentLang = 'tr';
-    let lastDashboardData = { totalLiters: 0, expectedLiters: null, publicEntries: [] };
+    let lastDashboardData = { totalLiters: 0, expectedLiters: null, stock2026Liters: 80, publicEntries: [] };
 
     function t(key) {
       return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.tr[key] || key;
@@ -2143,6 +2232,16 @@
       const progressFill = document.getElementById('progress-fill');
       const progressText = document.getElementById('progress-text');
       const listEl = document.getElementById('res-public-list');
+
+      // 2026 Kalan Stok (Google Sheets'ten dinamik okunur)
+      const stock2026El = document.getElementById('stock-2026-amount');
+      if (stock2026El && typeof data.stock2026Liters === 'number') {
+        const sL = Math.max(0, data.stock2026Liters);
+        const tins = Math.floor(sL / 5);
+        stock2026El.innerHTML = sL > 0
+          ? `${sL} L <small>(${tins} × 5 L)</small>`
+          : (currentLang === 'en' ? 'Sold out' : currentLang === 'it' ? 'Esaurito' : 'Tükendi');
+      }
 
       const priceValEl = document.getElementById('est-price-value');
       if (priceValEl) {
@@ -2210,7 +2309,7 @@
 
     async function loadReservationData() {
       if (!APPS_SCRIPT_URL) {
-        updateDashboard({ totalLiters: 0, expectedLiters: EXPECTED_PRODUCTION_LITERS, publicEntries: [] });
+        updateDashboard({ totalLiters: 0, expectedLiters: EXPECTED_PRODUCTION_LITERS, stock2026Liters: 80, publicEntries: [] });
         return;
       }
       try {
@@ -2330,7 +2429,7 @@
       const grid = document.getElementById('community-grid');
       if (!grid) return;
 
-      // Remove previously rendered dynamic cards while keeping the 3 default ones
+      // Remove previously rendered dynamic cards while keeping the default ones
       grid.querySelectorAll('.dynamic-post').forEach(el => el.remove());
 
       approvedCommunityPosts.forEach(post => {
